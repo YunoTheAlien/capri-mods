@@ -42,14 +42,6 @@
       "about": "Hide chat bubble toggle (Mute Button & Hologram Speech Glass compatible, auto-shows for Security prompts), Esc to cancel thinking, 2.5s speech debounce with noise filter, and custom native chimes."
     },
     {
-      "folder": "better-toolbar-capri",
-      "file": "better-toolbar-capri.capri-code",
-      "name": "Better Toolbar // Capri",
-      "kind": "code",
-      "author": "CyberPhantxm",
-      "about": "Auto-hiding bar (2s), click-outside dismiss, TYPE toggle, smart non-overlap layout for bar mods, animated tray toggle, native glitch sync, and Hologram eye button."
-    },
-    {
       "folder": "btd6-strategy",
       "file": "btd6-strategy.capri-skill",
       "name": "",
@@ -274,14 +266,6 @@
       "about": "Timed focus sessions that count distraction mentions. Say \"focus mode 30 minutes\", \"focus stats\" or \"am I focused\"."
     },
     {
-      "folder": "focus-mode",
-      "file": "focus-mode.capri-code",
-      "name": "Focus Mode",
-      "kind": "code",
-      "author": "Issei",
-      "about": "Say \"focus\" for work-and-break rounds. She sits quietly while you work, calls your breaks, pauses when you walk away and keeps your daily count."
-    },
-    {
       "folder": "frutiger-aero",
       "file": "frutiger-aero.capri-skin",
       "name": "Frutiger Aero",
@@ -344,14 +328,6 @@
       "kind": "skin",
       "author": "Issei",
       "about": "A jagged white halo floating just above her head, in every pose."
-    },
-    {
-      "folder": "hearing-log",
-      "file": "hearing-log.capri-mod",
-      "name": "Hearing Log",
-      "kind": "settings",
-      "author": "Avery",
-      "about": "While on, keeps a local list of what her ears heard and if it counted. Removing it deletes the list."
     },
     {
       "folder": "hello-code",
@@ -496,14 +472,6 @@
       "kind": "code",
       "author": "Issei",
       "about": "Changes her skin by time of day, day of the week or date. \"Wear Neon Sign at night\", \"wear the Santa hat in December\". If you change it yourself, it leaves you alone."
-    },
-    {
-      "folder": "planner-planning",
-      "file": "planner-planning.capri-skill",
-      "name": "",
-      "kind": "skill",
-      "author": "",
-      "about": ""
     },
     {
       "folder": "prism-overdrive",

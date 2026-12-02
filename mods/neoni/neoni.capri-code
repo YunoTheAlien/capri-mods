@@ -1,7 +1,7 @@
 // capri-mod: 1
 // id: neoni
 // name: Neoni (beta)
-// version: 2.22.0
+// version: 2.23.0
 // author: Capri
 // description: Her pet game grown into her home: Tamagotchi as it is, and Neoni, her house, where she orders her groceries online, keeps a fridge, cooks, keeps hens and her books, and saves her own pocket money for things she wants.
 // permissions: pet, mood, personality, brain, system
@@ -144,7 +144,7 @@ public class Neoni : ICapriMod, ICapriPet
     private double Stress()
     {
         if (!PointsOn) return 0;
-        int due = Rent + Power + Water + (int)capri.Store.Number("owing", 0);
+        int due = BillsDue;
         double lacking = Math.Max(0, due - Pocket) / (double)due, near = capri.Store.Number("week minutes", 0) / WeekMinutes;
         return lacking * (0.4 + 0.6 * near);
     }
@@ -1031,8 +1031,11 @@ public class Neoni : ICapriMod, ICapriPet
         }
     }
 
-    // Her cushion before spending on a want or an upgrade: her food money, leaned by her thrift.
-    private int Cushion { get { return (int)Math.Round(FoodReserve * Thrift); } }
+    // Her cushion before spending on a want or an upgrade: her food money, leaned by her thrift, and her week's bills
+    // (a spendy one keeps back only some of them).
+    private int Cushion { get { return (int)Math.Round(FoodReserve * Thrift + BillsDue * Math.Min(1, Thrift)); } }
+
+    private int BillsDue { get { return PointsOn ? Rent + Power + Water + (int)capri.Store.Number("owing", 0) : 0; } }
 
     private int Level(string thing) { return Math.Max(1, (int)capri.Store.Number("level " + thing, 1)); }
 
