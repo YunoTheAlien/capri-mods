@@ -171,7 +171,7 @@
     {"path": "mods/neon-sign/README.md", "type": "blob", "sha": "5c0364c840198e6df12e3bca655ac5dcdf20e42d", "size": 515},
     {"path": "mods/neon-sign/neon-sign.capri-skin", "type": "blob", "sha": "aca8f279907bfc6eabbf68f09a04731ff4218ba0", "size": 53882247},
     {"path": "mods/neon-sign/preview.png", "type": "blob", "sha": "2ad2c8a151aca3d69a884401136c7877e42b162d", "size": 257194},
-    {"path": "mods/neoni/neoni.capri-code", "type": "blob", "sha": "5b34e78c6edd447f568e2c737a4dbc57de833f27", "size": 291605},
+    {"path": "mods/neoni/neoni.capri-code", "type": "blob", "sha": "877ffb0ffe324647c6d9b116820b7ff22ce4e9ab", "size": 296430},
     {"path": "mods/nicknames/README.md", "type": "blob", "sha": "8dee78426ae183bd2e3c4364be56f64a68e1d5fe", "size": 1050},
     {"path": "mods/nicknames/nicknames.capri-code", "type": "blob", "sha": "c66d2c724972e7e5152f5fd5b258143ec5947ed8", "size": 10933},
     {"path": "mods/nicknames/preview.png", "type": "blob", "sha": "442f8e28bd8c7d96a4a95d1fa3040a50827e48ed", "size": 815365},
