@@ -1681,8 +1681,13 @@ public sealed class DeckWindow : Form
         }
     }
 
+    // A song from the history: Spotify opens its search, anything else searches YouTube Music.
     private void Search(Played played)
     {
+        string query = (played.Title + " " + played.Artist).Trim();
+        string link = played.App == "Spotify" ? "spotify:search:" + Uri.EscapeDataString(query) : "https://music.youtube.com/search?q=" + Uri.EscapeDataString(query);
+        try { Process.Start(new ProcessStartInfo(link) { UseShellExecute = true }); }
+        catch (Exception) { try { Process.Start(new ProcessStartInfo("https://open.spotify.com/search/" + Uri.EscapeDataString(query)) { UseShellExecute = true }); } catch (Exception) { } }
     }
 
     // ---- Its menu ----
