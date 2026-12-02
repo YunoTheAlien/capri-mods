@@ -4,8 +4,8 @@
 // version: 1.0.0
 // author: Capri+ (unofficial community mod)
 // description: Synced lyrics as a drawer out of Capri's music player, in her style, reacting to the music. Looks songs up on lrclib.net with only title, artist, album and length.
-// permissions: music
 // requires: api 3
+// permissions: music
 
 using System;
 using System.Collections;
@@ -94,6 +94,7 @@ namespace CapriPlus.Lyrics
             host.Ui.AddMenuItem("Capri+ lyrics: 0.25 s later", delegate { Nudge(250); });
             host.Ui.AddMenuItem("Capri+ lyrics: status", delegate { capri.Ui.Bubble(engine.Status(Clock())); });
             host.Ui.AddMenuItem("Capri+ lyrics: music diagnostics", delegate { capri.Mainframe.ShowPage("Capri+ Lyrics: music diagnostics", MakeDiagnostics); });
+            MakeOptions().Dispose();
             host.Ui.SetOptions("Capri+ Lyrics", MakeOptions);
             frames = host.Timers.Every(0.033, OnFrame);
             engine.Subscribed(Clock());
@@ -329,27 +330,26 @@ namespace CapriPlus.Lyrics
 
         // ---- Options, beside her other mods in Mainframe.
 
+        private bool togglesMade;
+
         private Control MakeOptions()
         {
             Panel panel = new Panel { Size = new Size(470, 510), ForeColor = Color.White };
             int y = 0;
             Func<string, bool, Action<bool>, CheckBox> check = delegate(string text, bool on, Action<bool> changed)
             {
-                CheckBox box = new CheckBox { Text = text, Checked = on, AutoSize = true, Location = new Point(0, y) };
-                box.CheckedChanged += delegate { changed(box.Checked); Saved(); };
-                panel.Controls.Add(box);
-                y += 28;
-                return box;
+                if (!togglesMade) capri.Toggles.Add(text, on, delegate(bool now) { changed(now); Saved(); });
+                return null;
             };
             Func<string, int, int, int, int, Func<int, string>, Action<int>, TrackBar> slider = delegate(string text, int min, int max, int step, int value, Func<int, string> show, Action<int> changed)
             {
-                Label label = new Label { AutoSize = true, Location = new Point(0, y + 4), Text = text + ": " + show(value) };
-                TrackBar bar = new TrackBar { Minimum = min / step, Maximum = max / step, Value = Math.Max(min, Math.Min(max, value)) / step, TickStyle = TickStyle.None, Location = new Point(220, y), Width = 240 };
-                bar.ValueChanged += delegate { changed(bar.Value * step); label.Text = text + ": " + show(bar.Value * step); Saved(); };
-                panel.Controls.Add(label);
-                panel.Controls.Add(bar);
-                y += 36;
-                return bar;
+                if (togglesMade) return null;
+                // Her Toggles sliders hold 21 steps at most, so a finer one takes every few.
+                int wide = step * Math.Max(1, ((max - min) / step + 21) / 21);
+                List<string> steps = new List<string>();
+                for (int v = min; v <= max; v += wide) steps.Add(show(v));
+                capri.Toggles.AddSlider(text, steps.ToArray(), Math.Min(steps.Count - 1, (Math.Max(min, Math.Min(max, value)) - min + wide / 2) / wide), delegate(int at) { changed(min + at * wide); Saved(); });
+                return null;
             };
             check("Show lyrics", settings.Enabled, delegate(bool on) { settings.Enabled = on; });
             check("Look up lyrics on lrclib.net (title, artist, album, length)", settings.Online, delegate(bool on) { settings.Online = on; });
@@ -362,6 +362,7 @@ namespace CapriPlus.Lyrics
             slider("Timing", LyricsSettings.MinOffset, LyricsSettings.MaxOffset, 50, settings.OffsetMs, delegate(int v) { return v == 0 ? "0 ms" : (v > 0 ? "+" : "") + v + " ms (" + (v < 0 ? "earlier" : "later") + ")"; }, delegate(int v) { settings.OffsetMs = v; });
             slider("Music-reactive", 0, 3, 1, (int)settings.React, delegate(int v) { return v == 0 ? "off" : v == 1 ? "subtle" : v == 2 ? "normal" : "intense"; }, delegate(int v) { settings.React = (ReactMode)v; });
             slider("Hide when paused after", 0, 120, 5, settings.PausedHideSeconds, delegate(int v) { return v + " s"; }, delegate(int v) { settings.PausedHideSeconds = v; });
+            togglesMade = true;
             Button clear = new Button { Text = "Forget saved lyrics", AutoSize = true, Location = new Point(0, y + 4), FlatStyle = FlatStyle.Flat };
             clear.Click += delegate { int gone = engine.ClearCache(); capri.Ui.Bubble("Forgot " + gone + " saved lyrics."); };
             panel.Controls.Add(clear);
@@ -819,7 +820,7 @@ namespace CapriPlus.Lyrics
     internal sealed class LrclibSource : ILyricsSource
     {
         internal const string Endpoint = "https://lrclib.net/api/get";
-        internal const string Agent = "CapriPlus-Lyrics/1.0.0 (unofficial Capri community mod; https://github.com/lachydotmcg/capri-mods)";
+        internal const string Agent = "CapriPlus-Lyrics/1.0.0";
         internal const int TimeoutMs = 8000, MaxResponse = 512 * 1024;
         private static readonly Regex Extras = new Regex(@"\s*[\(\[](?:feat\.?|ft\.?|with |remaster|live|explicit|radio edit|mono|stereo|deluxe|bonus)[^\)\]]*[\)\]]|\s+-\s+(?:.*remaster.*|.*\bversion\b.*|live\b.*|radio edit|mono|stereo|explicit)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 

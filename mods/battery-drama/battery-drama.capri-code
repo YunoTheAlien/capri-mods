@@ -55,6 +55,12 @@ public class BatteryDrama : ICapriMod
         if (Pick == null) Pick = delegate(int n) { return random.Next(n); };
         for (int i = 0; i < Steps.Length; i++) on[i] = capri.Store.Flag("step " + Steps[i], true);
         lieDown = capri.Store.Flag("lie down", true);
+        for (int i = 0; i < Steps.Length; i++)
+        {
+            int index = i;
+            capri.Toggles.Add("At " + Steps[i] + "%", on[i], delegate(bool now) { on[index] = now; capri.Store.Set("step " + Steps[index], now); });
+        }
+        capri.Toggles.Add("Lie down when low", lieDown, delegate(bool now) { lieDown = now; capri.Store.Set("lie down", now); });
         last = capri.System.Battery;
         charging = capri.System.Charging;
         // starting low doesn't replay the steps already behind it: only new drops speak
@@ -67,7 +73,6 @@ public class BatteryDrama : ICapriMod
             if (b < 0) return null;
             return "Laptop battery: " + b + "%, " + (capri.System.Charging ? "charging" : "not charging") + ".";
         });
-        capri.Ui.SetOptions("Low Battery Drama", MakeOptions);
     }
 
     public void Stop() { }

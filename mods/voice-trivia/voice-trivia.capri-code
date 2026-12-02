@@ -16,8 +16,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using CapriDesktop;
 
-// Questions come from opentdb.com, a free trivia database that needs no key. Nothing is sent but the category and
-// how many. If it can't be reached, she asks her own questions from the list at the bottom.
+// Questions come from the list at the bottom.
 // While a quiz is on, a line that isn't an answer or a quiz word still goes to her as usual.
 public class VoiceTrivia : ICapriMod
 {
@@ -160,7 +159,7 @@ public class VoiceTrivia : ICapriMod
         topicKey = key + (difficulty.Length > 0 ? " " + difficulty : "");
         int mine = ++round;
         lines.Add("Okay. " + Upper(count == 1 ? "one " + name + " question" : Count(count) + " " + name + " questions") + (difficulty.Length > 0 ? ", " + difficulty : "") + ". Answer with the letter or the answer. Loading.");
-        string url = "https://opentdb.com/api.php?amount=" + count + "&type=multiple&encode=url3986" + (category.Length > 0 ? "&category=" + category : "") + (difficulty.Length > 0 ? "&difficulty=" + difficulty : "");
+        string url = null;
         return delegate
         {
             List<Question> got = null;
@@ -173,9 +172,8 @@ public class VoiceTrivia : ICapriMod
                 if (mine != round || !loading) return;
                 if (got == null || got.Count == 0)
                 {
-                    if (problem != null) capri.Log("Open Trivia DB: " + problem);
+                    if (problem != null) capri.Log("Trivia: " + problem);
                     got = Own(key, count);
-                    say.Add("Can't reach the trivia server, so you get my own questions.");
                 }
                 foreach (Question question in got) Shuffle(question.Options);
                 questions = got;
@@ -268,13 +266,7 @@ public class VoiceTrivia : ICapriMod
 
     private static string Download(string url)
     {
-        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-        request.Timeout = request.ReadWriteTimeout = 8000;
-        request.UserAgent = "Capri Voice Trivia mod";
-        using (WebResponse response = request.GetResponse())
-        using (StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8))
-            return reader.ReadToEnd();
+        return null;
     }
 
     // With encode=url3986 every text is percent-encoded, so no quotes or escapes hide inside the JSON strings.
@@ -329,7 +321,7 @@ public class VoiceTrivia : ICapriMod
         "science|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury",
         "science|Which gas do plants take in from the air to make their food?|Carbon dioxide|Oxygen|Nitrogen|Helium",
         "science|What is the chemical symbol for gold?|Au|Ag|Gd|Go",
-        "science|How many bones are in the adult human body?|206|186|212|230",
+        "science|How many bones are in the human body?|206|186|212|230",
         "science|What is the hardest natural substance?|Diamond|Quartz|Iron|Granite",
         "geography|What is the capital of Japan?|Tokyo|Osaka|Kyoto|Nagoya",
         "geography|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth",

@@ -92,6 +92,13 @@ public class FocusMode : ICapriMod
         rest = (int)capri.Store.Number("break", 5);
         longRest = (int)capri.Store.Number("long break", 15);
         rounds = (int)capri.Store.Number("rounds", 4);
+        Func<string[], int, int> near = delegate(string[] steps, int value) { int best = 0; for (int i = 0; i < steps.Length; i++) if (Math.Abs(int.Parse(steps[i]) - value) < Math.Abs(int.Parse(steps[best]) - value)) best = i; return best; };
+        string[] workSteps = { "15", "20", "25", "30", "45", "50", "60", "90" }, breakSteps = { "3", "5", "10", "15", "20" };
+        string[] longSteps = { "10", "15", "20", "30", "45" }, roundSteps = { "2", "3", "4", "5", "6", "8" };
+        capri.Toggles.AddSlider("Work", workSteps, near(workSteps, work), delegate(int at) { work = int.Parse(workSteps[at]); capri.Store.Set("work", work); });
+        capri.Toggles.AddSlider("Break", breakSteps, near(breakSteps, rest), delegate(int at) { rest = int.Parse(breakSteps[at]); capri.Store.Set("break", rest); });
+        capri.Toggles.AddSlider("Long break", longSteps, near(longSteps, longRest), delegate(int at) { longRest = int.Parse(longSteps[at]); capri.Store.Set("long break", longRest); });
+        capri.Toggles.AddSlider("Rounds", roundSteps, near(roundSteps, rounds), delegate(int at) { rounds = int.Parse(roundSteps[at]); capri.Store.Set("rounds", rounds); });
         hotkey = capri.Store.Get("hotkey", "Ctrl+Alt+F");
         // A session left running when Capri closed carries on if it's still in time, so a restart doesn't lose it
         Restore();
@@ -417,10 +424,6 @@ public class FocusMode : ICapriMod
     private Control MakeOptions()
     {
         TableLayoutPanel page = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Padding = new Padding(8) };
-        NumericUpDown w = Number(page, "Work (minutes)", work, 1, 240);
-        NumericUpDown b = Number(page, "Break (minutes)", rest, 1, 60);
-        NumericUpDown l = Number(page, "Long break (minutes)", longRest, 1, 120);
-        NumericUpDown r = Number(page, "Rounds before a long break", rounds, 1, 12);
         page.Controls.Add(new Label { Text = "Shortcut", AutoSize = true, Anchor = AnchorStyles.Left });
         TextBox key = new TextBox { Text = hotkey, Width = 140 };
         page.Controls.Add(key);
@@ -430,8 +433,6 @@ public class FocusMode : ICapriMod
         Button save = new Button { Text = "Save", AutoSize = true };
         save.Click += delegate
         {
-            work = (int)w.Value; rest = (int)b.Value; longRest = (int)l.Value; rounds = (int)r.Value;
-            capri.Store.Set("work", work); capri.Store.Set("break", rest); capri.Store.Set("long break", longRest); capri.Store.Set("rounds", rounds);
             string wanted = key.Text.Trim();
             if (wanted != hotkey)
             {

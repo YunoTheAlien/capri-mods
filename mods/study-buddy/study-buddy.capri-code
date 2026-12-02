@@ -86,6 +86,7 @@ public class StudyBuddy : ICapriMod
             studyMode = File.Exists(modeFile) && File.ReadAllText(modeFile).Trim() == "on";
         }
         catch (Exception) { studyMode = false; }
+        host.Toggles.Add("Study mode", studyMode, delegate(bool on) { SetStudyMode(on); });
         Type hands = typeof(ICapriMod).Assembly.GetType("CapriDesktop.Hands");
         try
         {

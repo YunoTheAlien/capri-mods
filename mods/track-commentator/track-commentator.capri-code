@@ -49,6 +49,11 @@ public class TrackCommentator : ICapriMod
         int saved;
         if (int.TryParse(capri.Store.Get("every", "3"), out saved) && saved >= 1 && saved <= 20)
             every = saved;
+        capri.Toggles.Add("Commentary", enabled, delegate(bool on) { enabled = on; Save(); });
+        string[] everySteps = new string[20];
+        for (int i = 0; i < everySteps.Length; i++) everySteps[i] = (i + 1).ToString();
+        capri.Toggles.AddSlider("Every", everySteps, every - 1, delegate(int at) { every = at + 1; Save(); });
+        capri.Toggles.AddSlider("Language", new[] { "English", "Russian" }, lang == "ru" ? 1 : 0, delegate(int at) { lang = at == 1 ? "ru" : "en"; Save(); });
 
         // A song that is already playing is not a "new" song.
         CapriTrack current = capri.Music.Now;

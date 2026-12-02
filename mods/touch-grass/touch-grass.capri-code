@@ -89,6 +89,11 @@ public class TouchGrass : ICapriMod
         bool real = Clock == null;
         if (real) Clock = delegate { return DateTime.Now; };
         Load();
+        string[] everySteps = { "15", "30", "45", "60", "90", "120", "180", "240" };
+        int everyAt = 0;
+        for (int i = 0; i < everySteps.Length; i++) if (Math.Abs(double.Parse(everySteps[i], CultureInfo.InvariantCulture) - every) < Math.Abs(double.Parse(everySteps[everyAt], CultureInfo.InvariantCulture) - every)) everyAt = i;
+        capri.Toggles.AddSlider("Every (minutes of gaming)", everySteps, everyAt, delegate(int at) { every = double.Parse(everySteps[at], CultureInfo.InvariantCulture); SaveSettings(); });
+        capri.Toggles.Add("Quiet", quiet, delegate(bool on) { quiet = on; SaveSettings(); });
         lastTick = lastSaved = Clock();
         started = true;
         if (real) beat = new System.Threading.Timer(delegate { Tick(); }, null, 5000, 30000);

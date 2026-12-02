@@ -1,79 +1,68 @@
-import json, os, re, shutil, subprocess
+"""Writes index.json for a capri-mods folder: each mod's name, author, kind and a line about it, for her Browse mods.
 
-here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-root = os.path.join(here, 'mods')
-repo = 'lachydotmcg/capri-mods'
-fallback = os.path.join(here, 'tools', 'default-preview.png')
-kinds = {'.capri-mod': 'settings', '.capri-code': 'code', '.capri-skin': 'skin', '.capri-skill': 'skill', '.capri-companion': 'companion', '.capri-plugin': 'plugin'}
-about_mod = {'format', 'id', 'name', 'version', 'author', 'description'}
+It reads them from each mod file itself: a code mod's header lines (// name:, // author:, // description:), or a
+settings mod's or skill's JSON (name, author, description), or a skin's skin.json inside its zip. A mod file it can't
+read is listed by its folder alone, and Capri shows its file name. Run it from the folder's top before each push:
+python -I tools/make-index.py
+"""
+import json
+import os
+import re
+import sys
+import zipfile
 
-def kind(path, file):
-    # A settings mod that only sets her colours is a look, so Capri's directory lists it with the skins.
-    if file.endswith('.capri-mod') and set(json.load(open(os.path.join(path, file), encoding='utf-8'))) - about_mod == {'colors'}:
-        return 'skin'
-    return kinds[os.path.splitext(file)[1]]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KINDS = {'.capri-mod': 'settings', '.capri-code': 'code', '.capri-skin': 'skin', '.capri-skill': 'skill'}
 
-def github(path):
-    return json.loads(subprocess.run(['gh', 'api', path], capture_output=True, check=True, encoding='utf-8').stdout)
 
-def maker(folder):
-    # The pull request's opener wins, since a commit can sit under another of their accounts.
-    commits = github('repos/' + repo + '/commits?per_page=100&path=mods/' + folder)
-    if not commits:
-        raise SystemExit(folder + ': no Made by line and no commit on GitHub yet, so merge it first')
-    first = commits[-1]
-    pulls = github('repos/' + repo + '/commits/' + first['sha'] + '/pulls')
-    login = pulls[0]['user']['login'] if pulls else (first['author'] or {}).get('login')
-    if not login:
-        raise SystemExit(folder + ': no Made by line and no GitHub account on its first commit')
-    return login
+def code_details(text):
+    found = {}
+    for line in text.splitlines()[:40]:
+        match = re.match(r'^\s*//\s*(name|author|description)\s*:\s*(.+?)\s*$', line)
+        if match: found[match.group(1)] = match.group(2)
+    return found
 
-def plain(line):
-    # Capri's directory shows the description as plain words: a banner picture is skipped, a link keeps its words,
-    # and bold, italic and code marks come off.
-    line = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', line)
-    line = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', line)
-    line = re.sub(r'\*\*|__|`', '', line)
-    line = re.sub(r'(?<![\w*])[*_](\S(?:.*?\S)?)[*_](?![\w*])', r'\1', line)
-    return ' '.join(line.split())
 
-def sign(path, login):
-    # The line goes under Kind like every other README, so the next run doesn't need GitHub.
-    with open(path, encoding='utf-8', newline='') as f:
-        text = f.read()
-    eol = '\r\n' if '\r\n' in text else '\n'
-    under = re.search(r'^- Kind:.*\n', text, re.M)
-    if not under:
-        text = text.rstrip() + eol + eol
-    at = under.end() if under else len(text)
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        f.write(text[:at] + '- Made by: ' + login + eol + text[at:])
+def json_details(text):
+    try:
+        body = json.loads(text.lstrip('﻿'))
+    except ValueError:
+        return {}
+    return body if isinstance(body, dict) else {}
 
-mods = []
-for folder in sorted(os.listdir(root)):
-    path = os.path.join(root, folder)
-    if not os.path.isdir(path):
-        continue
-    files = [f for f in os.listdir(path) if os.path.splitext(f)[1] in kinds]
-    if len(files) != 1:
-        raise SystemExit(folder + ': expected one mod file, found ' + str(files))
-    readme_path = os.path.join(path, 'README.md')
-    readme = open(readme_path, encoding='utf-8').read().replace('\r\n', '\n')
-    lines = readme.split('\n')
-    name = lines[0].lstrip('# ').strip()
-    about = next(text for text in (plain(l) for l in lines[1:] if not l.startswith('-') and not l.startswith('#')) if text)
-    made = re.search(r'^- Made by: (.+)$', readme, re.M)
-    author = made.group(1).strip() if made else ''
-    if not author:
-        author = maker(folder)
-        sign(readme_path, author)
-        print(folder + ': no name in its README, so it gets the GitHub username ' + author)
-    if not os.path.exists(os.path.join(path, 'preview.png')):
-        shutil.copyfile(fallback, os.path.join(path, 'preview.png'))
-        print(folder + ': no preview.png, so it gets the default picture')
-    mods.append({'folder': folder, 'file': files[0], 'name': name, 'kind': kind(path, files[0]), 'author': author, 'about': about})
-out = {'format': 1, 'mods': mods}
-with open(os.path.join(here, 'index.json'), 'w', encoding='utf-8', newline='\n') as f:
-    json.dump(out, f, ensure_ascii=False, indent=2)
-    f.write('\n')
-print(len(mods), 'mods:', ', '.join(m['name'] + ' (' + m['author'] + ')' for m in mods))
+
+def details(path, kind):
+    try:
+        if kind == 'skin':
+            with zipfile.ZipFile(path) as skin:
+                return json_details(skin.read('skin.json').decode('utf-8', 'replace'))
+        text = open(path, 'r', encoding='utf-8', errors='replace').read()
+        return code_details(text) if kind == 'code' else json_details(text)
+    except (OSError, KeyError, zipfile.BadZipFile):
+        return {}
+
+
+def main():
+    mods = []
+    root = os.path.join(ROOT, 'mods')
+    for folder in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        here = os.path.join(root, folder)
+        if not os.path.isdir(here): continue
+        for name in sorted(os.listdir(here)):
+            kind = KINDS.get(os.path.splitext(name)[1].lower())
+            if kind is None: continue
+            got = details(os.path.join(here, name), kind)
+            # A settings mod that only changes her colours shows under Skins, as Capri files colour sets.
+            if kind == 'settings' and set(k for k in got if k not in ('format', 'id', 'name', 'version', 'author', 'description')) == {'colors'}:
+                kind = 'skin'
+            mods.append({'folder': folder, 'file': name, 'name': str(got.get('name', '')).strip(), 'kind': kind,
+                         'author': str(got.get('author', '')).strip(), 'about': str(got.get('description', '')).strip()})
+    with open(os.path.join(ROOT, 'index.json'), 'w', encoding='utf-8', newline='\n') as out:
+        json.dump({'format': 1, 'mods': mods}, out, ensure_ascii=False, indent=2)
+        out.write('\n')
+    print('index.json: ' + str(len(mods)) + ' mods')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

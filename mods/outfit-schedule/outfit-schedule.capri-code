@@ -59,6 +59,7 @@ public class OutfitSchedule : ICapriMod
         if (Clock == null) Clock = delegate { return DateTime.Now; };
         Load();
         paused = capri.Store.Flag("paused", false);
+        capri.Toggles.Add("Paused", paused, delegate(bool on) { paused = on; capri.Store.Set("paused", on); });
         capri.Timers.Every(60, Check);
         capri.System.Woke += Check;
         capri.System.Unlocked += Check;

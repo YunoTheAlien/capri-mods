@@ -1,325 +1,60 @@
 // capri-mod: 1
 // id: hologram-speech-glass
 // name: Hologram Speech Glass
-// version: 0.1.10
+// version: 0.2.2
 // author: Dominik20074
 // description: Makes Capri's speech bubble translucent in Hologram mode.
+// permissions: settings
+// requires: api 4
 using System;
-using System.Drawing;
-using System.Collections.Generic;
 using System.IO;
-using System.Drawing.Imaging;
-using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using CapriDesktop;
 
 public sealed class HologramSpeechGlass : ICapriMod
 {
-    private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    // How solid the bubble stays in Hologram mode.
+    private const float Glass = 0.63f;
     private ICapriHost host;
-    private object owner;
-    private Form bubble;
-    private PropertyInfo hologramState, image;
-    private Action<IntPtr, Bitmap, Point> draw;
-    private Timer timer;
     private bool enabled = true;
-    private Control frame, toggle, hologram;
-
-    private PropertyInfo checkedProperty;
     private string settings;
-    private readonly Dictionary<Control,int> shifted = new Dictionary<Control,int>();
-    private List<KeyValuePair<Control,int>> pageRows;
-    private Dictionary<Control,int> built, tops;
-    private List<Control> scrolled;
-    private MethodInfo closeGaps;
-    private Bitmap last, translucent;
-    private Graphics graphics;
-    private ImageAttributes attributes;
-    private IntPtr lastHandle;
-    private Point lastLocation;
-
 
     public void Start(ICapriHost capri)
     {
         host = capri;
-        FieldInfo ownerField = capri.GetType().GetField("capri", Members);
-        owner = ownerField == null ? null : ownerField.GetValue(capri);
-        if (owner == null) throw new NotSupportedException("Capri mod host is incompatible.");
-        Type type = owner.GetType();
-        FieldInfo box = type.GetField("box", Members);
-        bubble = box == null ? null : box.GetValue(owner) as Form;
-        hologramState = type.GetProperty("HologramOn", Members);
-        image = bubble == null ? null : bubble.GetType().GetProperty("Image", Members);
-        Type native = type.Assembly.GetType("CapriDesktop.Native", false);
-        MethodInfo render = native == null ? null : native.GetMethod("DrawLayered",
-            BindingFlags.Static | BindingFlags.NonPublic, null,
-            new[] { typeof(IntPtr), typeof(Bitmap), typeof(Point) }, null);
-        if (bubble == null || hologramState == null || image == null || render == null)
-            throw new NotSupportedException("Capri speech bubble interface is incompatible.");
-        draw = (Action<IntPtr, Bitmap, Point>)Delegate.CreateDelegate(typeof(Action<IntPtr, Bitmap, Point>), render);
         settings = Path.Combine(host.Folder, "enabled.txt");
         if (File.Exists(settings)) enabled = File.ReadAllText(settings).Trim() != "off";
-        AddToggle();
-
-        timer = new Timer { Interval = 500 };
-        timer.Tick += Tick;
-        bubble.VisibleChanged += BubbleStateChanged;
-        bubble.HandleCreated += BubbleStateChanged;
-        bubble.HandleDestroyed += BubbleStateChanged;
-        UpdatePolling();
-        if (toggle != null)
-        {
-
-            hologram.SizeChanged += LayoutChanged;
-            frame.ControlAdded += RowsChanged;
-            frame.ControlRemoved += RowsChanged;
-        }
+        host.Settings.Changed += Apply;
+        // Under CAPRI, the panel Hologram heads.
+        host.Mainframe.AddPanel("Speech Glass", "right", 3, MakePanel);
+        Apply();
     }
 
-    [DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
-
-    private Mirror mirror;
-
-    private void Restore()
+    private Control MakePanel()
     {
-        if (lastHandle != IntPtr.Zero)
-        {
-            int off = 0;
-            DwmSetWindowAttribute(lastHandle, 13, ref off, 4);
-            lastHandle = IntPtr.Zero;
-        }
-        if (mirror != null) mirror.Hide();
-        last = null;
-        ReleaseSurface();
+        return host.Ui.Switch("Glass bubble in Hologram", enabled, Enable);
     }
 
-    private void ReleaseSurface()
+    private void Apply()
     {
-        if (graphics != null) { graphics.Dispose(); graphics = null; }
-        if (attributes != null) { attributes.Dispose(); attributes = null; }
-        if (translucent != null) { translucent.Dispose(); translucent = null; }
+        host.Ui.BubbleOpacity = enabled && host.Settings.IsOn("hologram") == true ? Glass : 1f;
     }
-
-    private void BubbleStateChanged(object sender, EventArgs args) { UpdatePolling(); }
-
-    private void UpdatePolling()
-    {
-        if (timer == null) return;
-        if (enabled && !bubble.IsDisposed && bubble.Visible && bubble.IsHandleCreated)
-        {
-            if (!timer.Enabled) Tick(timer, EventArgs.Empty);
-            if (timer != null) timer.Start();
-        }
-        else
-        {
-            timer.Stop();
-            Restore();
-        }
-    }
-
-    private void Tick(object sender, EventArgs args)
-    {
-        try
-        {
-            bool active = enabled && !bubble.IsDisposed && bubble.Visible && bubble.IsHandleCreated &&
-                (bool)hologramState.GetValue(owner, null);
-            int interval = active ? 50 : 500;
-            if (timer.Interval != interval) timer.Interval = interval;
-            if (!active)
-            {
-                if (lastHandle != IntPtr.Zero) Restore();
-                return;
-            }
-            Bitmap original = image.GetValue(bubble, null) as Bitmap;
-            if (original == null) return;
-            IntPtr handle = bubble.Handle;
-            Point at = bubble.Location;
-            if (last == original && lastHandle == handle && lastLocation == at) return;
-            if (lastHandle != handle)
-            {
-                Restore();
-                int on = 1;
-                Marshal.ThrowExceptionForHR(DwmSetWindowAttribute(handle, 13, ref on, 4));
-                lastHandle = handle;
-            }
-            if (mirror == null) mirror = new Mirror();
-            mirror.Bounds = new Rectangle(at, original.Size);
-            if (last != original)
-            {
-                if (translucent == null || translucent.Size != original.Size)
-                {
-                    ReleaseSurface();
-                    translucent = new Bitmap(original.Width, original.Height, PixelFormat.Format32bppPArgb);
-                    graphics = Graphics.FromImage(translucent);
-                    graphics.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
-                    attributes = new ImageAttributes();
-                    attributes.SetColorMatrix(new ColorMatrix { Matrix33 = 0.63f });
-                }
-                graphics.DrawImage(original, new Rectangle(Point.Empty, original.Size), 0, 0,
-                    original.Width, original.Height, GraphicsUnit.Pixel, attributes);
-            }
-            draw(mirror.Handle, translucent, at);
-            if (!mirror.Visible) mirror.Show();
-            last = original;
-            lastLocation = at;
-        }
-        catch (Exception error)
-        {
-            Stop();
-            host.Log("Hologram Speech Glass stopped: " + error.GetBaseException().Message);
-        }
-    }
-
-    public bool Heard(string words) { return false; }
 
     private void Enable(bool value)
     {
         enabled = value;
-        UpdatePolling();
-        if (toggle != null && (bool)checkedProperty.GetValue(toggle, null) != value)
-            checkedProperty.SetValue(toggle, value, null);
+        Apply();
         try { File.WriteAllText(settings, value ? "on" : "off"); }
         catch (IOException error) { host.Log("Speech Glass settings: " + error.Message); }
         catch (UnauthorizedAccessException error) { host.Log("Speech Glass settings: " + error.Message); }
     }
 
-    private void AddToggle()
-    {
-        FieldInfo mainframe = owner.GetType().GetField("mainframe", Members);
-        frame = mainframe == null ? null : mainframe.GetValue(owner) as Control;
-        if (frame == null) return;
-        Type type = frame.GetType();
-        FieldInfo anchor = type.GetField("hologram", Members);
-        hologram = anchor == null ? null : anchor.GetValue(frame) as Control;
-        MethodInfo make = type.GetMethod("Switch", Members, null,
-            new[] { typeof(string), typeof(int), typeof(int), typeof(EventHandler) }, null);
-        if (hologram == null || make == null) return;
-        pageRows = type.GetField("pageLeft", Members).GetValue(frame) as List<KeyValuePair<Control,int>>;
-        built = type.GetField("built", Members).GetValue(frame) as Dictionary<Control,int>;
-        tops = type.GetField("tops", Members).GetValue(frame) as Dictionary<Control,int>;
-        scrolled = type.GetField("scrolled", Members).GetValue(frame) as List<Control>;
-        closeGaps = type.GetMethod("CloseGaps", Members);
-        int anchorTop;
-        if (pageRows == null || built == null || tops == null || scrolled == null ||
-            closeGaps == null || !built.TryGetValue(hologram, out anchorTop)) return;
-        int left = pageRows.Find(entry => entry.Key == hologram).Value;
-        EventHandler change = delegate { if (toggle != null) Enable((bool)checkedProperty.GetValue(toggle, null)); };
-        toggle = make.Invoke(frame, new object[] { "Speech Glass", left - 28, anchorTop + 25, change }) as Control;
-        if (toggle == null) return;
-        checkedProperty = toggle.GetType().GetProperty("Checked", Members);
-        if (checkedProperty == null) { toggle.Dispose(); toggle = null; return; }
-
-        int column = (int)type.GetField("Column", BindingFlags.Static | BindingFlags.NonPublic).GetRawConstantValue();
-        foreach (KeyValuePair<Control,int> entry in pageRows)
-        {
-            int y;
-            if (entry.Key.Text == "Music Light" || entry.Value < column || !built.TryGetValue(entry.Key, out y) || y <= anchorTop) continue;
-            shifted.Add(entry.Key, y);
-            built[entry.Key] = y + 28;
-        }
-        pageRows.Add(new KeyValuePair<Control,int>(toggle, left));
-        built[toggle] = anchorTop + 28;
-        tops[toggle] = hologram.Top + 28;
-        MethodInfo scroll = type.GetMethod("Scrolls", Members);
-        if (scroll != null) scroll.Invoke(frame, new object[] { toggle });
-        else scrolled.Add(toggle);
-        checkedProperty.SetValue(toggle, enabled, null);
-        RefreshLayout();
-    }
-
-    private void LayoutChanged(object sender, EventArgs args) { ResizeToggle(); }
-
-    private void RowsChanged(object sender, ControlEventArgs args)
-    {
-        if (args.Control.Text != "Music Light" || frame.IsDisposed || !frame.IsHandleCreated) return;
-        frame.BeginInvoke(new MethodInvoker(RefreshLayout));
-    }
-
-    private void ResizeToggle()
-    {
-        if (toggle == null || toggle.IsDisposed || hologram.IsDisposed) return;
-        toggle.Size = hologram.Size;
-        toggle.Font = hologram.Font;
-    }
-
-    private void RefreshLayout()
-    {
-        if (frame.IsDisposed) return;
-        if (toggle != null)
-        {
-        Control light = pageRows.Find(entry => entry.Key.Text == "Music Light").Key;
-        built[toggle] = built[hologram] + (light == null ? 28 : 56);
-            ResizeToggle();
-        }
-        Type type = frame.GetType();
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        FieldInfo offset = type.GetField("pageScroll", flags);
-        MethodInfo move = type.GetMethod("MoveControls", flags);
-        int position = (int)offset.GetValue(frame);
-        if (position != 0) move.Invoke(frame, new object[] { 0 });
-        closeGaps.Invoke(frame, null);
-        type.GetMethod("Place", flags).Invoke(frame, null);
-        if (position != 0) move.Invoke(frame, new object[] { position });
-        frame.Invalidate(true);
-    }
-    private void RemoveToggle()
-    {
-        if (toggle == null) return;
-
-        hologram.SizeChanged -= LayoutChanged;
-        frame.ControlAdded -= RowsChanged;
-        frame.ControlRemoved -= RowsChanged;
-        pageRows.RemoveAll(entry => entry.Key == toggle);
-        built.Remove(toggle);
-        tops.Remove(toggle);
-        scrolled.Remove(toggle);
-        foreach (Control row in shifted.Keys)
-            if (built.ContainsKey(row)) built[row] -= 28;
-        shifted.Clear();
-        toggle.Dispose();
-        toggle = null;
-        if (!frame.IsDisposed) RefreshLayout();
-    }
+    public bool Heard(string words) { return false; }
 
     public void Stop()
     {
-
-        RemoveToggle();
-        if (timer != null)
-        {
-            bubble.VisibleChanged -= BubbleStateChanged;
-            bubble.HandleCreated -= BubbleStateChanged;
-            bubble.HandleDestroyed -= BubbleStateChanged;
-            timer.Stop();
-            timer.Tick -= Tick;
-            timer.Dispose();
-            timer = null;
-        }
-        Restore();
-        if (mirror != null) { mirror.Dispose(); mirror = null; }
-    }
-
-    private sealed class Mirror : Form
-    {
-        internal Mirror()
-        {
-            FormBorderStyle = FormBorderStyle.None;
-            ShowInTaskbar = false;
-            StartPosition = FormStartPosition.Manual;
-            AutoScaleMode = AutoScaleMode.None;
-            TopMost = true;
-        }
-        protected override bool ShowWithoutActivation { get { return true; } }
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                CreateParams style = base.CreateParams;
-                style.ExStyle |= 0x00080000 | 0x08000000 | 0x00000080 | 0x20;
-                return style;
-            }
-        }
+        if (host == null) return;
+        host.Settings.Changed -= Apply;
+        host.Ui.BubbleOpacity = 1f;
     }
 }

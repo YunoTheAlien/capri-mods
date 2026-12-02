@@ -1,10 +1,12 @@
 // capri-mod: 1
 // id: startup-intros
 // name: Startup Intros
-// version: 2.0.0
+// version: 2.5.0
 // author: Avery
 // description: Three start-up animations: Hijack, Shatter and Wake.
 // intro: yes
+// permissions: settings
+// requires: api 5
 
 using System;
 using System.Collections.Generic;
@@ -14,19 +16,19 @@ using System.Drawing.Imaging;
 using System.IO;
 using CapriDesktop;
 
-public class StartupIntros : ICapriMod, ICapriIntro
+public class StartupIntros : ICapriMod, ICapriIntro, ICapriIntroNames
 {
     private static readonly string[] Names = { "Hijack", "Shatter", "Wake" };
     private static readonly double[] Lengths = { 4.7, 3.85, 4.5 };
 
-    private static readonly Color Red = Color.FromArgb(255, 44, 76);
-    private static readonly Color Orange = Color.FromArgb(244, 66, 44);
-    private static readonly Color Green = Color.FromArgb(46, 226, 110);
-    private static readonly Color DeepGreen = Color.FromArgb(24, 168, 84);
-    private static readonly Color Violet = Color.FromArgb(120, 84, 240);
-    private static readonly Color Blue = Color.FromArgb(24, 112, 240);
-    private static readonly Color Bone = Color.FromArgb(232, 232, 236);
-    private static readonly Color Ink = Color.FromArgb(5, 3, 9);
+    private static Color Red = Color.FromArgb(255, 44, 76);
+    private static Color Orange = Color.FromArgb(244, 66, 44);
+    private static Color Green = Color.FromArgb(46, 226, 110);
+    private static Color DeepGreen = Color.FromArgb(24, 168, 84);
+    private static Color Violet = Color.FromArgb(120, 84, 240);
+    private static Color Blue = Color.FromArgb(24, 112, 240);
+    private static Color Bone = Color.FromArgb(232, 232, 236);
+    private static Color Ink = Color.FromArgb(5, 3, 9);
 
     // Her head traced from face.png, in that art's pixels around the middle of her face.
     private static readonly float[] HeadShape = { 6, -35, 57, -89, 51, -41, 73, -51, 71, -31, 125, -53, 22, 11, 15, 25, -14, 42, -39, 17, -36, 10, -14, -45, -14, -9 };
@@ -36,10 +38,13 @@ public class StartupIntros : ICapriMod, ICapriIntro
     private static readonly float[] TeethShape = { 22, 11, 6, 13, 1, 22, -5, 13, -13, 26, -16, 19, -20, 26, -29, 21, -20, 33, -16, 27, -13, 35, -5, 20, 1, 30, 6, 18, 11, 23 };
     private static readonly PointF BigEye = new PointF(16, -7), SmallEye = new PointF(-25.5f, 2);
 
+    // Her three, by name, so her test menu lists each one to try.
+    public string[] Intros { get { return Names; } }
+
     private ICapriHost capri;
-    private string choiceFile;
+    // One play asked for now: from her test menu, or "hijack intro", whatever Toggles has on.
+    private bool once;
     private int current;
-    private bool shuffle = true;
     private int fired;
 
     private Bitmap head, headHalf, headRed, headCyan, headViolet;
@@ -64,16 +69,47 @@ public class StartupIntros : ICapriMod, ICapriIntro
         internal Color Colour;
     }
 
+    // Its palette, named for Custom colours and read back, as any mod's are.
+    private void Tint()
+    {
+        Red = capri.Ui.Colour("Red", Color.FromArgb(255, 44, 76));
+        Orange = capri.Ui.Colour("Orange", Color.FromArgb(244, 66, 44));
+        Green = capri.Ui.Colour("Green", Color.FromArgb(46, 226, 110));
+        DeepGreen = capri.Ui.Colour("Deep green", Color.FromArgb(24, 168, 84));
+        Violet = capri.Ui.Colour("Violet", Color.FromArgb(120, 84, 240));
+        Blue = capri.Ui.Colour("Blue", Color.FromArgb(24, 112, 240));
+        Bone = capri.Ui.Colour("Bone white", Color.FromArgb(232, 232, 236));
+        Ink = capri.Ui.Colour("Ink", Color.FromArgb(5, 3, 9));
+    }
+
     public void Start(ICapriHost host)
     {
         capri = host;
-        choiceFile = Path.Combine(host.Folder, "choice.txt");
-        Load();
-        if (shuffle)
+        Tint();
+        host.Ui.ColoursChanged += Tint;
+        // Toggles > Intros decides: one on is always that one, several on a random one of them each start, none on no
+        // intro, as it ships.
+        int[] allowed = Allowed();
+        offByFile = allowed.Length == 0;
+        if (!offByFile) current = allowed[new Random().Next(allowed.Length)];
+    }
+
+    private bool offByFile;
+
+    // Each intro asked of her settings, Toggles > Intros.
+    private int[] Allowed()
+    {
+        List<int> on = new List<int>();
+        try
         {
-            current = (current + 1) % Names.Length;
-            Save();
+            for (int i = 0; i < Names.Length; i++)
+            {
+                bool? one = capri.Settings.IsOn("intro_" + Names[i].ToLowerInvariant());
+                if (one == true) on.Add(i);
+            }
         }
+        catch (Exception) { on.Clear(); }
+        return on.ToArray();
     }
 
     public void Stop() { FreeAll(); }
@@ -88,27 +124,21 @@ public class StartupIntros : ICapriMod, ICapriIntro
             return true;
         }
         if (!said.Contains("intro")) return false;
-        if (said.Contains("shuffle"))
-        {
-            shuffle = true;
-            Save();
-            capri.Say("Shuffling my entrances. Keep up.");
-            return true;
-        }
         int picked = said.Contains("hijack") ? 0 : said.Contains("shatter") ? 1 : said.Contains("wake") ? 2 : -1;
         if (picked < 0) return false;
+        // Played now, once; the next start is still Toggles' pick.
         current = picked;
-        shuffle = false;
-        Save();
-        capri.Say("Locked in: " + Names[picked] + ".");
+        once = true;
+        if (!said.StartsWith("test ")) capri.Say("Fine. Watch this.");
         capri.PlayIntro();
         return true;
     }
 
-    public double Seconds { get { return Lengths[current]; } }
+    public double Seconds { get { return offByFile && !once ? 0 : Lengths[current]; } }
 
     public void Begin(Bitmap desktop, Rectangle screen, Rectangle her)
     {
+        once = false;
         fired = 0;
         screenNow = screen;
         if (desktopCopy != null) desktopCopy.Dispose();
@@ -676,8 +706,8 @@ public class StartupIntros : ICapriMod, ICapriIntro
             PointF root = Polar(middle, angle, unit * 16);
             PointF tip = Polar(middle, angle, length);
             PointF across = new PointF(-(float)Math.Sin(angle) * wide, (float)Math.Cos(angle) * wide);
-            PointF kink = Polar(middle, angle + 0.05, length * 0.62f);
-            PointF[] spike = { new PointF(root.X + across.X, root.Y + across.Y), kink, tip, new PointF(root.X - across.X, root.Y - across.Y) };
+            PointF bend = Polar(middle, angle + 0.05, length * 0.62f);
+            PointF[] spike = { new PointF(root.X + across.X, root.Y + across.Y), bend, tip, new PointF(root.X - across.X, root.Y - across.Y) };
             using (Brush rim = new SolidBrush(Violet)) g.FillPolygon(rim, Offset(spike, unit * 1.3f, unit * 1.1f));
             using (Brush fill = new SolidBrush(colours[(int)spikes[i, 3]])) g.FillPolygon(fill, spike);
         }
@@ -778,28 +808,6 @@ public class StartupIntros : ICapriMod, ICapriIntro
         FreeArt();
         if (desktopCopy != null) desktopCopy.Dispose();
         desktopCopy = null;
-    }
-
-    private void Load()
-    {
-        try
-        {
-            if (!File.Exists(choiceFile)) return;
-            string[] parts = File.ReadAllText(choiceFile).Trim().Split(' ');
-            int saved;
-            if (parts.Length == 2 && int.TryParse(parts[1], out saved) && saved >= 0 && saved < Names.Length)
-            {
-                current = saved;
-                shuffle = parts[0] == "shuffle";
-            }
-        }
-        catch (IOException error) { capri.Log(error.Message); }
-    }
-
-    private void Save()
-    {
-        try { File.WriteAllText(choiceFile, (shuffle ? "shuffle " : "fixed ") + current); }
-        catch (IOException error) { capri.Log(error.Message); }
     }
 
     // ---- Small helpers. ----

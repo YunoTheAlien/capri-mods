@@ -99,6 +99,7 @@ public class VoiceFlow : ICapriMod
     {
         capri = host;
         bubbleHidden = host.Store.Flag("hide_bubble", false);
+        host.Toggles.Add("Hide her bubble", bubbleHidden, delegate(bool on) { if (on != bubbleHidden) ToggleBubble(); });
 
         try
         {

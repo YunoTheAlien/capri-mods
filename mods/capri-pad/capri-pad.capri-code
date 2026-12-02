@@ -311,6 +311,7 @@ public class CapriPerchPadMod : ICapriMod
         InitMic();
 
         autoPerch = capri.Store.Flag("auto_perch", true);
+        capri.Toggles.Add("Perch on the pad by herself", autoPerch, delegate(bool on) { if (on != autoPerch) SetPerchPadActiveState(on); });
         
         pad = new PerchPadForm(this);
 
@@ -807,19 +808,6 @@ public class CapriPerchPadMod : ICapriMod
             }
         }
 
-        ToolStripMenuItem chk = new ToolStripMenuItem("Auto Perch Pad");
-        chk.ForeColor = mi.ForeColor;
-        chk.BackColor = mi.BackColor;
-        chk.Font = mi.Font;
-        chk.Checked = autoPerch;
-        
-        chk.Click += delegate 
-        { 
-            SetPerchPadActiveState(!autoPerch);
-        };
-        
-        mi.DropDownItems.Insert(insertIdx, chk);
-        perchPadCheckMenuItem = chk;
     }
 
     private void OnHerDragged()

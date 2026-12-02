@@ -1,101 +1,91 @@
 // capri-mod: 1
 // id: capri-bezel-led
 // name: Capri Bezel LED
-// version: 7.0.1
+// version: 7.1.2
 // author: Dominik20074
 // description: Adds a music reactive glow to the screen edges.
+// permissions: music
+// requires: api 4
 using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
-using System.Reflection;
 using System.Windows.Forms;
 using CapriDesktop;
 
 public sealed class CapriBezelLed : ICapriMod
 {
-    private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private ICapriHost host;
-    private object owner, groove, clock;
-    private FieldInfo music;
-    private MethodInfo locked;
-    private MethodInfo openTap, readTap;
-    private volatile bool listenBass, stopped;
-    private double bassHit = -10;
+    private double bassHit = -10, bassLast = -10, bassAverage, bassBefore;
     private Timer timer;
     private Edge[] edges;
     private bool enabled = true;
     private Rectangle screen;
-    private Control frame, toggle, hologram;
-    private PropertyInfo checkedProperty;
+    private Control toggle;
     private string settings;
-    private readonly Dictionary<Control,int> shifted = new Dictionary<Control,int>();
-    private List<KeyValuePair<Control,int>> pageRows;
-    private Dictionary<Control,int> built, tops;
-    private List<Control> scrolled;
-    private MethodInfo closeGaps;
     private double strength;
     private Task<int[][]> rendering;
     private Rectangle renderArea;
     private int[][] buffers = new int[4][];
-    private System.Diagnostics.Stopwatch time;
+    private readonly System.Diagnostics.Stopwatch time = System.Diagnostics.Stopwatch.StartNew();
 
     public void Start(ICapriHost capri)
     {
         host = capri;
-        owner = capri.GetType().GetField("capri", Private).GetValue(capri);
-        Type type = owner.GetType();
-        music = type.GetField("musicOn", Private);
-        groove = type.GetField("groove", Private).GetValue(owner);
-        clock = type.GetField("clock", Private).GetValue(owner);
-        locked = groove.GetType().GetMethod("Locked", Private);
-        if (music == null || locked == null || !(clock is System.Diagnostics.Stopwatch))
-            throw new NotSupportedException("Capri music interface is unavailable.");
-        time = (System.Diagnostics.Stopwatch)clock;
         edges = new[] { new Edge(0), new Edge(1), new Edge(2), new Edge(3) };
         settings = Path.Combine(host.Folder, "enabled.txt");
         if (File.Exists(settings)) enabled = File.ReadAllText(settings).Trim() != "off";
-        AddToggle();
+        // Under CAPRI, beside Hologram, where its switch first sat.
+        host.Mainframe.AddPanel("Music Light", "right", 3, MakePanel);
         timer = new Timer { Interval = 40 };
         timer.Tick += Tick;
         timer.Start();
-        Type tap = type.Assembly.GetType("CapriDesktop.SoundTap", false);
-        if (tap != null)
+    }
+
+    private Control MakePanel()
+    {
+        toggle = host.Ui.Switch("Edges glow with the music", enabled, delegate(bool on) { if (on != enabled) Enable(on); });
+        return toggle;
+    }
+
+    private bool Playing()
+    {
+        CapriTrack now = host.Music.Now;
+        return now != null && now.Playing;
+    }
+
+    // A kick in her own deep bass band: louder than its running average and than the read before.
+    private void Listen(double now)
+    {
+        float[] bands = host.Music.Levels(8);
+        if (bands == null || bands.Length == 0) return;
+        double level = Math.Max(bands[0], bands.Length > 1 ? bands[1] : 0);
+        if (level > .08 && level > bassAverage * 1.5 && level > bassBefore * 1.12 && now - bassLast > .13)
         {
-            openTap = tap.GetMethod("Open", BindingFlags.Static | BindingFlags.NonPublic, null, new[] { typeof(bool) }, null);
-            readTap = tap.GetMethod("Read", Private);
-            if (openTap != null && readTap != null && readTap.GetParameters().Length == 4)
-                new System.Threading.Thread(BassLoop) { IsBackground = true, Name = "Music Light bass" }.Start();
+            bassLast = now;
+            bassHit = now;
         }
+        bassAverage += .035 * (level - bassAverage);
+        bassBefore = level;
     }
 
     private void Tick(object sender, EventArgs args)
     {
         try
         {
-
             double now = time.Elapsed.TotalSeconds;
-            bool playing = enabled && (bool)music.GetValue(owner);
-            listenBass = playing;
+            bool playing = enabled && Playing();
             double target = 0;
             if (playing)
             {
-                object[] beat = { 0d, 0d };
-                if ((bool)locked.Invoke(groove, beat) && (double)beat[0] > 0)
-                {
-                    double phase = (now - (double)beat[1]) * (double)beat[0] / 60;
-                    phase -= Math.Floor(phase);
-                    target = 0.38 + 0.60 * Math.Exp(-phase * 4);
-                }
-                else target = 0.32 + 0.15 * (1 + Math.Sin(now * 3));
-            }
-            if (playing)
-            {
-                double age = now - System.Threading.Volatile.Read(ref bassHit);
+                Listen(now);
+                target = 0.32 + 0.15 * (1 + Math.Sin(now * 3));
+                double age = now - bassHit;
                 target = Math.Max(target, .98 * Math.Exp(-Math.Max(0, age) * 10));
             }
+            else { bassHit = bassLast = -10; bassAverage = bassBefore = 0; }
             strength += (target - strength) * (target > strength ? 0.62 : 0.18);
             if (strength < 0.015)
             {
@@ -176,6 +166,23 @@ public sealed class CapriBezelLed : ICapriMod
         return true;
     }
 
+    private void Enable(bool value)
+    {
+        enabled = value;
+        CheckBox shown = toggle as CheckBox;
+        if (shown != null && !shown.IsDisposed && shown.Checked != value) shown.Checked = value;
+        try { File.WriteAllText(settings, value ? "on" : "off"); }
+        catch (IOException error) { host.Log("Bezel LED settings: " + error.Message); }
+        catch (UnauthorizedAccessException error) { host.Log("Bezel LED settings: " + error.Message); }
+    }
+
+    public void Stop()
+    {
+        if (timer != null) { timer.Stop(); timer.Dispose(); timer = null; }
+        if (edges != null) { foreach (Edge edge in edges) edge.Dispose(); edges = null; }
+        toggle = null;
+    }
+
     [StructLayout(LayoutKind.Sequential)]
     private struct WindowRect { internal int Left, Top, Right, Bottom; }
     [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
@@ -206,104 +213,6 @@ public sealed class CapriBezelLed : ICapriMod
             }
         }
         return target;
-    }
-
-    private void Enable(bool value)
-    {
-        enabled = value;
-        if (toggle != null && (bool)checkedProperty.GetValue(toggle, null) != value)
-            checkedProperty.SetValue(toggle, value, null);
-        try { File.WriteAllText(settings, value ? "on" : "off"); }
-        catch (IOException error) { host.Log("Bezel LED settings: " + error.Message); }
-        catch (UnauthorizedAccessException error) { host.Log("Bezel LED settings: " + error.Message); }
-    }
-
-    private void AddToggle()
-    {
-        FieldInfo mainframe = owner.GetType().GetField("mainframe", Private);
-        frame = mainframe == null ? null : mainframe.GetValue(owner) as Control;
-        if (frame == null) return;
-        Type type = frame.GetType();
-        FieldInfo anchor = type.GetField("hologram", Private);
-        hologram = anchor == null ? null : anchor.GetValue(frame) as Control;
-        MethodInfo make = type.GetMethod("Switch", Private, null,
-            new[] { typeof(string), typeof(int), typeof(int), typeof(EventHandler) }, null);
-        if (hologram == null || make == null) return;
-        pageRows = type.GetField("pageLeft", Private).GetValue(frame) as List<KeyValuePair<Control,int>>;
-        built = type.GetField("built", Private).GetValue(frame) as Dictionary<Control,int>;
-        tops = type.GetField("tops", Private).GetValue(frame) as Dictionary<Control,int>;
-        scrolled = type.GetField("scrolled", Private).GetValue(frame) as List<Control>;
-        closeGaps = type.GetMethod("CloseGaps", Private);
-        int anchorTop;
-        if (pageRows == null || built == null || tops == null || scrolled == null ||
-            closeGaps == null || !built.TryGetValue(hologram, out anchorTop)) return;
-        int left = pageRows.Find(entry => entry.Key == hologram).Value;
-        Control speech = pageRows.Find(entry => entry.Key.Text == "Speech Glass").Key;
-        if (speech != null && built.ContainsKey(speech)) anchorTop = Math.Max(anchorTop, built[speech]);
-        EventHandler change = delegate { if (toggle != null) Enable((bool)checkedProperty.GetValue(toggle, null)); };
-        toggle = make.Invoke(frame, new object[] { "Music Light\u200B", left - 28, anchorTop + 25, change }) as Control;
-        if (toggle == null) return;
-        toggle.AccessibleName = "Music Light";
-        checkedProperty = toggle.GetType().GetProperty("Checked", Private);
-        if (checkedProperty == null) { toggle.Dispose(); toggle = null; return; }
-
-        int column = (int)type.GetField("Column", BindingFlags.Static | BindingFlags.NonPublic).GetRawConstantValue();
-        foreach (KeyValuePair<Control,int> entry in pageRows)
-        {
-            int y;
-            if (entry.Value < column || !built.TryGetValue(entry.Key, out y) || y <= anchorTop) continue;
-            shifted.Add(entry.Key, y);
-            built[entry.Key] = y + 28;
-        }
-        pageRows.Add(new KeyValuePair<Control,int>(toggle, left));
-        built[toggle] = anchorTop + 28;
-        tops[toggle] = hologram.Top + 28;
-        MethodInfo scroll = type.GetMethod("Scrolls", Private);
-        if (scroll != null) scroll.Invoke(frame, new object[] { toggle });
-        else scrolled.Add(toggle);
-        checkedProperty.SetValue(toggle, enabled, null);
-        hologram.SizeChanged += AnchorSizeChanged;
-        RefreshLayout();
-    }
-
-    private void AnchorSizeChanged(object sender, EventArgs args) { ResizeToggle(); }
-
-    private void ResizeToggle()
-    {
-        if (toggle == null || toggle.IsDisposed || hologram.IsDisposed) return;
-        toggle.Size = hologram.Size;
-        toggle.Font = hologram.Font;
-    }
-
-    private void RefreshLayout()
-    {
-        if (frame.IsDisposed) return;
-        if (toggle != null) ResizeToggle();
-        Type type = frame.GetType();
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        FieldInfo offset = type.GetField("pageScroll", flags);
-        MethodInfo move = type.GetMethod("MoveControls", flags);
-        int position = (int)offset.GetValue(frame);
-        if (position != 0) move.Invoke(frame, new object[] { 0 });
-        closeGaps.Invoke(frame, null);
-        type.GetMethod("Place", flags).Invoke(frame, null);
-        move.Invoke(frame, new object[] { position });
-        frame.Invalidate(true);
-    }
-    private void RemoveToggle()
-    {
-        if (toggle == null) return;
-        hologram.SizeChanged -= AnchorSizeChanged;
-        pageRows.RemoveAll(entry => entry.Key == toggle);
-        built.Remove(toggle);
-        tops.Remove(toggle);
-        scrolled.Remove(toggle);
-        foreach (Control row in shifted.Keys)
-            if (built.ContainsKey(row)) built[row] -= 28;
-        shifted.Clear();
-        toggle.Dispose();
-        toggle = null;
-        if (!frame.IsDisposed) RefreshLayout();
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -384,75 +293,6 @@ public sealed class CapriBezelLed : ICapriMod
         catch (Exception) { return none; }
     }
 
-    private void BassLoop()
-    {
-        ProcessorNumber previousProcessor;
-        PreferEfficientCore(1, out previousProcessor);
-        IDisposable tap = null;
-        double upper = 0, lower = 0, average = 0, previous = 0, last = -10;
-        Action<byte[],long,int> pcm = delegate(byte[] bytes, long timestamp, int rate)
-        {
-            if (rate <= 0 || bytes.Length < 4 || !listenBass || stopped) return;
-            double highStep = 1 - Math.Exp(-2 * Math.PI * 150 * 4 / rate);
-            double lowStep = 1 - Math.Exp(-2 * Math.PI * 35 * 4 / rate);
-            double energy = 0;
-            int count = 0;
-            for (int i = 0; i + 3 < bytes.Length; i += 16)
-            {
-                short left = (short)(bytes[i] | bytes[i + 1] << 8);
-                short right = (short)(bytes[i + 2] | bytes[i + 3] << 8);
-                double sample = (left + right) / 65536.0;
-                upper += highStep * (sample - upper);
-                lower += lowStep * (sample - lower);
-                double band = upper - lower;
-                energy += band * band;
-                count++;
-            }
-            double level = Math.Sqrt(energy / count);
-            double now = time.Elapsed.TotalSeconds;
-            if (level > .012 && level > average * 1.5 && level > previous * 1.12 && now - last > .13)
-            {
-                last = now;
-                System.Threading.Volatile.Write(ref bassHit, now);
-            }
-            average += .035 * (level - average);
-            previous = level;
-        };
-        object[] args = { null, null, 0L, pcm };
-        try
-        {
-            while (!stopped)
-            {
-                if (!listenBass)
-                {
-                    if (tap != null) { tap.Dispose(); tap = null; }
-                    upper = lower = average = previous = 0;
-                    System.Threading.Volatile.Write(ref bassHit, -10);
-                    System.Threading.Thread.Sleep(150);
-                    continue;
-                }
-                if (tap == null)
-                {
-                    tap = openTap.Invoke(null, new object[] { true }) as IDisposable;
-                    if (tap == null) { System.Threading.Thread.Sleep(500); continue; }
-                }
-                if (!(bool)readTap.Invoke(tap, args)) { tap.Dispose(); tap = null; }
-                System.Threading.Thread.Sleep(20);
-            }
-        }
-        catch (Exception error) { host.Log("Music Light bass: " + error.GetBaseException().Message); }
-        finally { if (tap != null) tap.Dispose(); }
-    }
-
-    public void Stop()
-    {
-        stopped = true;
-        listenBass = false;
-        if (timer != null) { timer.Stop(); timer.Dispose(); timer = null; }
-        if (edges != null) { foreach (Edge edge in edges) edge.Dispose(); edges = null; }
-        RemoveToggle();
-    }
-
     private sealed class Edge : Form
     {
         private readonly int side;
@@ -475,7 +315,7 @@ public sealed class CapriBezelLed : ICapriMod
             }
         }
 
-internal Edge(int edge)
+        internal Edge(int edge)
         {
             side = edge;
             FormBorderStyle = FormBorderStyle.None;

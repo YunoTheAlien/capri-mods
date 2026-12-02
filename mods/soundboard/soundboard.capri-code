@@ -64,6 +64,13 @@ public class Soundboard : ICapriMod
         }
         Scan();
         Bind();
+        capri.Toggles.Add("Soundboard", on, delegate(bool now) { on = now; capri.Store.Set("on", on); Bind(); });
+        string[] volumeSteps = { "0", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100" };
+        foreach (Sound s in sounds)
+        {
+            Sound sound = s;
+            capri.Toggles.AddSlider(sound.Name + " volume", volumeSteps, Math.Max(0, Math.Min(10, sound.Volume / 10)), delegate(int at) { sound.Volume = at * 10; capri.Store.Set("volume " + sound.File, sound.Volume); });
+        }
         capri.Ui.SetOptions("Soundboard", MakeOptions);
         capri.Ui.AddMenuItem("Soundboard", delegate { capri.Mainframe.ShowPage("Soundboard", MakeOptions); });
     }
@@ -261,9 +268,8 @@ public class Soundboard : ICapriMod
         Bind();
         FlowLayoutPanel page = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, Padding = new Padding(8) };
         CheckBox onBox = new CheckBox { Text = "Shortcuts on", Checked = on, AutoSize = true };
-        page.Controls.Add(onBox);
-        TableLayoutPanel grid = new TableLayoutPanel { ColumnCount = 6, AutoSize = true };
-        foreach (string head in new[] { "Sound", "Shortcut", "", "Volume", "Reaction", "" })
+        TableLayoutPanel grid = new TableLayoutPanel { ColumnCount = 5, AutoSize = true };
+        foreach (string head in new[] { "Sound", "Shortcut", "", "Reaction", "" })
             grid.Controls.Add(new Label { Text = head, AutoSize = true, Font = new Font(SystemFonts.DefaultFont, FontStyle.Bold) });
         List<TextBox> keyBoxes = new List<TextBox>();
         List<Label> busyLabels = new List<Label>();
@@ -277,9 +283,6 @@ public class Soundboard : ICapriMod
             Label busy = new Label { Text = BusyText(s), AutoSize = true, ForeColor = Color.Firebrick, Anchor = AnchorStyles.Left };
             grid.Controls.Add(busy);
             busyLabels.Add(busy);
-            NumericUpDown volume = new NumericUpDown { Minimum = 0, Maximum = 100, Increment = 10, Value = s.Volume, Width = 60 };
-            volume.ValueChanged += delegate { sound.Volume = (int)volume.Value; capri.Store.Set("volume " + sound.File, sound.Volume); };
-            grid.Controls.Add(volume);
             ComboBox react = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 80 };
             react.Items.AddRange(Reactions);
             react.SelectedItem = Array.IndexOf(Reactions, s.React) >= 0 ? s.React : "none";

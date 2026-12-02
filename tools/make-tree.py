@@ -1,23 +1,42 @@
-import json, os, subprocess, sys
+"""Writes tree.json for a capri-mods folder: every file under mods/ with its git blob hash and size.
 
-here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+Capri reads tree.json before GitHub's API, which allows only sixty asks an hour without a login. The hash is git's
+blob hash, the same one GitHub's tree API gives, so she checks each download against it. Run it from the folder's
+top before each push:  python -I tools/make-tree.py
+"""
+import hashlib
+import json
+import os
+import sys
 
-def git(*args):
-    return subprocess.run(['git', '-C', here] + list(args), capture_output=True, check=True, encoding='utf-8').stdout
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-commit = git('rev-parse', '--verify', (sys.argv[1] if len(sys.argv) > 1 else 'HEAD') + '^{commit}').strip()
-entries = []
-for record in git('ls-tree', '-r', '-l', '-z', commit, '--', 'mods/').split('\0'):
-    if not record:
-        continue
-    meta, path = record.split('\t', 1)
-    mode, kind, sha, size = meta.split()
-    if kind != 'blob' or mode not in ('100644', '100755'):
-        continue
-    entries.append({'path': path, 'type': 'blob', 'sha': sha, 'size': int(size)})
-lines = ['{', '  "format": 1,', '  "commit": ' + json.dumps(commit) + ',', '  "tree": [']
-lines += ['    ' + json.dumps(entry, ensure_ascii=False) + (',' if i < len(entries) - 1 else '') for i, entry in enumerate(entries)]
-lines += ['  ]', '}', '']
-with open(os.path.join(here, 'tree.json'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write('\n'.join(lines))
-print(len(entries), 'files in mods/ at', commit)
+
+def blob_sha(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+
+def main():
+    entries = []
+    mods = os.path.join(ROOT, 'mods')
+    for folder, dirs, files in os.walk(mods):
+        dirs.sort()
+        for name in sorted(files):
+            if name.startswith('.'): continue
+            full = os.path.join(folder, name)
+            data = open(full, 'rb').read()
+            path = os.path.relpath(full, ROOT).replace(os.sep, '/')
+            entries.append({'path': path, 'type': 'blob', 'sha': blob_sha(data), 'size': len(data)})
+    entries.sort(key=lambda one: one['path'])
+    # No commit: files are fetched from the newest one, and the hash above is what keeps a changed file out.
+    body = {'format': 1, 'tree': entries}
+    with open(os.path.join(ROOT, 'tree.json'), 'w', encoding='utf-8', newline='\n') as out:
+        out.write('{\n  "format": 1,\n  "tree": [\n')
+        out.write(',\n'.join('    ' + json.dumps(one, ensure_ascii=False) for one in body['tree']))
+        out.write('\n  ]\n}\n')
+    print('tree.json: ' + str(len(entries)) + ' files')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

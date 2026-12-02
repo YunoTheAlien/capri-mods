@@ -2,36 +2,20 @@
   "format": 1,
   "mods": [
     {
-      "folder": "MK001-dice-roller",
-      "file": "MK001-dice-roller.capri-code",
-      "name": "MK001 Dice Roller",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Roll animated 3D tabletop dice or flip a coin with Capri. Supports D4, D6, D8, D10, D12, D20 and D100 (two percentile dice), with numbered faces, cyberpunk visuals and Natural Commentary (reads her personality, notes, memories, and recent messages)."
-    },
-    {
-      "folder": "MK002-Caprichat",
-      "file": "MK002-Caprichat.capri-code",
-      "name": "MK002 Caprichat",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "A private chat window for Capri"
-    },
-    {
       "folder": "arasaka",
       "file": "arasaka.capri-skin",
       "name": "Arasaka",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri in Arasaka black and red, with the tree emblem on her chest."
+      "about": "Capri in Arasaka black and red: glossy black armour, Arasaka-red hair, a bone-white faceplate with red eyes and the tree emblem on her chest. Her glitches go red and black."
     },
     {
       "folder": "aurora-borealis",
       "file": "aurora-borealis.capri-skin",
       "name": "Aurora Borealis",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as an arctic night: green-to-violet northern lights rippling through night-sky hair, a glacier-ice body, aurora-green panels, polar-night limbs, frost on her edges and snow drifting past."
+      "author": "Avery",
+      "about": "An arctic night: northern lights rippling through night-sky hair, glacier-ice body, aurora-green panels, polar-night limbs, frost on her edges and snow drifting past."
     },
     {
       "folder": "auto-game-hologram",
@@ -39,7 +23,7 @@
       "name": "Auto Game Hologram",
       "kind": "code",
       "author": "Dominik20074",
-      "about": "Auto Game Hologram is a Windows code mod for Capri Desktop. It turns on Capri's click-through Hologram mode when a recognized game is in the foreground. When you leave the game, it restores the previous state if the mod made the change automatically."
+      "about": "Turns hologram on while a game is in front and restores its prior state afterward."
     },
     {
       "folder": "battery-drama",
@@ -47,7 +31,7 @@
       "name": "Low Battery Drama",
       "kind": "code",
       "author": "Issei",
-      "about": "On a laptop, Capri gets more dramatic the lower your battery goes, and cheers when you plug in."
+      "about": "On a laptop she gets more dramatic as the battery runs down, from a worried look at 30% to lying down at 5%, and cheers when you plug in."
     },
     {
       "folder": "better-chat-capri",
@@ -55,7 +39,7 @@
       "name": "Better Chat // Capri",
       "kind": "code",
       "author": "CyberPhantxm",
-      "about": "Toggle Capri's chat bubble, press Esc to cancel her response, and give yourself 2.5 seconds between phrases before sending a voice message."
+      "about": "Hide chat bubble toggle (Mute Button & Hologram Speech Glass compatible, auto-shows for Security prompts), Esc to cancel thinking, 2.5s speech debounce with noise filter, and custom native chimes."
     },
     {
       "folder": "better-toolbar-capri",
@@ -63,15 +47,15 @@
       "name": "Better Toolbar // Capri",
       "kind": "code",
       "author": "CyberPhantxm",
-      "about": "Keep Capri's toolbar clear of her sprite and screen edges, hide it when you click away, and toggle Hologram mode from the toolbar."
+      "about": "Auto-hiding bar (2s), click-outside dismiss, TYPE toggle, smart non-overlap layout for bar mods, animated tray toggle, native glitch sync, and Hologram eye button."
     },
     {
       "folder": "btd6-strategy",
       "file": "btd6-strategy.capri-skill",
-      "name": "BTD6 strategy",
+      "name": "",
       "kind": "skill",
-      "author": "Lachy",
-      "about": "Lachy's tower picks and round-by-round plan for Bloons TD 6, from the first round to round 80. Capri follows it whenever she plays BTD6."
+      "author": "",
+      "about": ""
     },
     {
       "folder": "business-suit",
@@ -79,7 +63,7 @@
       "name": "Business Suit",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri in a sharp navy business suit."
+      "about": "Capri in a sharp navy business suit: lighter facets of the same cloth, lit from the upper left, a white collar and lapels, and a long tie in her red. Her hair and face stay her own."
     },
     {
       "folder": "capri-bezel-led",
@@ -87,7 +71,7 @@
       "name": "Capri Bezel LED",
       "kind": "code",
       "author": "Dominik20074",
-      "about": "Music Light adds a diffuse, moving RGB glow around your primary display. It pulses to music, with an extra brightness boost on detected bass hits. The overlay fades inward and lets mouse clicks pass through."
+      "about": "Adds a music reactive glow to the screen edges."
     },
     {
       "folder": "capri-close-to-tray",
@@ -95,39 +79,7 @@
       "name": "Capri Close to Tray",
       "kind": "code",
       "author": "Dominik20074",
-      "about": "A Windows code mod that lets you close Capri's Mainframe to the system tray."
-    },
-    {
-      "folder": "capri-discord-status",
-      "file": "capri-discord-status.capri-code",
-      "name": "Capri Discord Status",
-      "kind": "code",
-      "author": "tob7as",
-      "about": "Tell Capri what your Discord status should say. It shows on her Discord status (\"Playing Capri\") for 5 hours, then goes back to her normal one by itself. It never puts anything inappropriate or offensive on it."
-    },
-    {
-      "folder": "capri-internal-browser",
-      "file": "capri-internal-browser.capri-code",
-      "name": "Capri Browser",
-      "kind": "code",
-      "author": "tob7as",
-      "about": "This is your browser and Capri's browser! Capri can do research, find videos, search for you, Discord notifications, games, leaderboards, custom browser jobs, watch pages for changes, find cheaper products and lots more, and she has her own 3D room. Just updated? Remember to open Capri Browser from Play."
-    },
-    {
-      "folder": "capri-lyrics",
-      "file": "capri-lyrics.capri-code",
-      "name": "Capri Lyrics",
-      "kind": "code",
-      "author": "Suoh",
-      "about": "Paroles Spotify synchronisées pour Capri Desktop 0.8.9 (Mod API 3), sous Windows uniquement."
-    },
-    {
-      "folder": "capri-night-city",
-      "file": "capri-night-city.capri-code",
-      "name": "Capri Night City",
-      "kind": "code",
-      "author": "NoxEterna",
-      "about": "Connect Capri to Cyberpunk 2077 for nearby/group hacks, native scanner tags, vehicles and devices, eight custom netrunner programs, Protect Me, stealth and optional chaos."
+      "about": "Hides Mainframe when you close it and restores it from Capri's tray icon."
     },
     {
       "folder": "capri-pad",
@@ -135,15 +87,31 @@
       "name": "Capri // Pad",
       "kind": "code",
       "author": "CyberPhantxm",
-      "about": "Tired of your Capri sitting on thin air? Now she has a proper place to perch! Bring your desktop companion to life with a dynamic audio-reactive pad."
+      "about": "An interactive audio-reactive perch pad with custom visualizer bars, live microphone tracking, and dynamic scaling."
+    },
+    {
+      "folder": "capri-screensaver",
+      "file": "capri-screensaver.capri-code",
+      "name": "Screensaver",
+      "kind": "code",
+      "author": "Capri",
+      "about": "Her screensaver: Terminals, Hexes, Code or Rain over your screens while the PC is left alone, silent, or picked from Test > Screensavers."
+    },
+    {
+      "folder": "capri-tamagotchi",
+      "file": "capri-tamagotchi.capri-code",
+      "name": "Tamagotchi",
+      "kind": "code",
+      "author": "Capri",
+      "about": "Her pet game: points she earns buy food and gifts, and she remembers what you gave her."
     },
     {
       "folder": "capriplus-lyrics",
       "file": "capriplus-lyrics.capri-code",
       "name": "Capri+ Lyrics",
       "kind": "code",
-      "author": "i3box",
-      "about": "Synced lyrics slide out of Capri's music player as a drawer in her style, line by line in time with the song, and react to the music."
+      "author": "Capri+ (unofficial community mod)",
+      "about": "Synced lyrics as a drawer out of Capri's music player, in her style, reacting to the music. Looks songs up on lrclib.net with only title, artist, album and length."
     },
     {
       "folder": "cat-ears",
@@ -151,79 +119,79 @@
       "name": "Cat Ears",
       "kind": "skin",
       "author": "Issei",
-      "about": "Pointed black cat ears on her head."
+      "about": "Pointed black cat ears on her head, in every pose. They droop to the sides when she sleeps."
     },
     {
       "folder": "cherry-blossom",
       "file": "cherry-blossom.capri-skin",
       "name": "Cherry Blossom",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in spring in old Japan: sakura-cloud hair thick with blossoms and shedding petals that flutter down past her, a plum kimono with a faint asanoha print, cherry-bark limbs, orchid-pink petal panels and a warm sunset glow."
+      "author": "Avery",
+      "about": "Spring in old Japan: sakura-cloud hair shedding petals that flutter past her, a plum asanoha kimono, cherry-bark limbs, orchid-pink petal panels and a warm sunset glow."
     },
     {
       "folder": "chess-strategy",
       "file": "chess-strategy.capri-skill",
-      "name": "Chess strategy",
+      "name": "",
       "kind": "skill",
-      "author": "Issei",
-      "about": "Know-how Capri follows whenever she plays chess on Chess.com, Lichess or a chess app."
+      "author": "",
+      "about": ""
     },
     {
       "folder": "colors-bubblegum",
       "file": "colors-bubblegum.capri-mod",
       "name": "Colors: Bubblegum",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "A Bubblegum colour set for her: pink hair, cyan accents, violet eyes, white edges and a plum body. Works with skins too."
+      "author": "Avery",
+      "about": "A Bubblegum color set for her. Works with skins too."
     },
     {
       "folder": "colors-cyber-cyan",
       "file": "colors-cyber-cyan.capri-mod",
       "name": "Colors: Cyber Cyan",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "A Cyber Cyan colour set for her: cyan hair, magenta accents, yellow eyes and violet edges. Her body keeps its usual colour. Works with skins too."
+      "author": "Avery",
+      "about": "A Cyber Cyan color set for her. Works with skins too."
     },
     {
       "folder": "colors-royal",
       "file": "colors-royal.capri-mod",
       "name": "Colors: Royal",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "A Royal colour set for her: purple hair, gold accents, sky-blue eyes, pink edges and a midnight body. Works with skins too."
+      "author": "Avery",
+      "about": "A Royal color set for her. Works with skins too."
     },
     {
       "folder": "colors-toxic",
       "file": "colors-toxic.capri-mod",
       "name": "Colors: Toxic",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "A Toxic colour set for her: acid-green hair, red accents, cyan eyes, green edges and a deep green body. Works with skins too."
+      "author": "Avery",
+      "about": "A Toxic color set for her. Works with skins too."
     },
     {
       "folder": "crt-terminal",
       "file": "crt-terminal.capri-skin",
       "name": "CRT Terminal",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri on an old green-phosphor monitor: scanlines and glow, code rain falling through her hair, a refresh band rolling down her and a block cursor blinking on her chest. Her glitches turn amber, like the tube losing sync."
+      "author": "Avery",
+      "about": "An old green-phosphor monitor: scanlines, bloom and a rolling refresh band, code rain falling through her hair and a block cursor blinking on her chest."
     },
     {
       "folder": "custom-names",
       "file": "custom-names.capri-mod",
       "name": "Custom Names",
       "kind": "settings",
-      "author": "Vocyn",
-      "about": "Capri answers to more names: Nova, Big Z and Capricorn. She still answers to Capri too."
+      "author": "Avery",
+      "about": "Lets her answer to Choom and Choomie as well as Capri."
     },
     {
       "folder": "deep-sea",
       "file": "deep-sea.capri-skin",
       "name": "Deep Sea",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in the abyss: ocean-blue hair and body under rippling caustic light, small glowing jellyfish drifting up through her hair, pulsing photophores along her seams, rising bubbles and glowing sea-glass panels."
+      "author": "Avery",
+      "about": "The abyss: ocean-blue hair and body under rippling caustic light, glowing jellyfish drifting up her hair, pulsing photophores, sea-glass panels and a cold cyan glow."
     },
     {
       "folder": "desktop-weather",
@@ -239,15 +207,15 @@
       "name": "Dice & Decider",
       "kind": "code",
       "author": "Issei",
-      "about": "Fair dice, coin flips, random numbers and picks."
+      "about": "Fair dice, coin flips, random numbers and picks. Say \"dice help\"."
     },
     {
       "folder": "dice-roll-rus",
       "file": "dice-roll-rus.capri-code",
-      "name": "Кубы и монетка",
+      "name": "кубы и монетка",
       "kind": "code",
       "author": "kyltest12",
-      "about": "Бросает кубы d4, d6, d10, d12 и подбрасывает монетку по команде."
+      "about": "Бросаем d4, d6, d10, d12 и подбрасываем монетку."
     },
     {
       "folder": "duo-commentary",
@@ -255,15 +223,15 @@
       "name": "Duo Commentary",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "Switch between roast and serious style and get random canned one-liners from Capri on request. It does not look at your screen."
+      "about": "Canned commentary lines in roast or serious style. Say \"commentary on\", \"roast mode\", \"serious mode\", \"commentary quip\", \"commentary off\"."
     },
     {
       "folder": "ember",
       "file": "ember.capri-skin",
       "name": "Ember",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as a smouldering campfire log: charcoal with glowing cracks that pulse, flickering red-to-yellow fire hair, glowing coal panels, an ash-pale face, and sparks and ash drifting up off her head."
+      "author": "Avery",
+      "about": "A smouldering campfire log: charcoal with glowing, pulsing cracks, flickering fire hair with embers and rising sparks, glowing coal panels and an ash-pale face with an ember eye."
     },
     {
       "folder": "fire-blaze",
@@ -271,7 +239,7 @@
       "name": "Fire: Blaze",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri on fire, in orange flames."
+      "about": "Capri on fire in orange flames: her hair burns from white-hot roots to dark tips, flames lick off her hair and arms, and her body glows like embers under them."
     },
     {
       "folder": "fire-bluefire",
@@ -279,7 +247,7 @@
       "name": "Fire: Bluefire",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri on fire, in blue gas flames."
+      "about": "Capri on fire in blue gas flames: her hair burns from white-hot roots to dark tips, flames lick off her hair and arms, and her body glows under them."
     },
     {
       "folder": "fire-witchfire",
@@ -287,7 +255,7 @@
       "name": "Fire: Witchfire",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri on fire, in green witchfire."
+      "about": "Capri on fire in green witchfire: her hair burns from pale roots to dark tips, flames lick off her hair and arms, and her body glows under them."
     },
     {
       "folder": "float-glide",
@@ -295,7 +263,7 @@
       "name": "Float Glide",
       "kind": "code",
       "author": "cyz7z",
-      "about": "She glides to her new spot instead of teleporting, with a smooth ease and a little bob."
+      "about": "She glides to her new spot instead of teleporting."
     },
     {
       "folder": "focus-guard",
@@ -303,7 +271,7 @@
       "name": "Focus Guard",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "Timed focus sessions that count how often you mention YouTube, Reddit and other distracting sites. Capri tells you when the session ends."
+      "about": "Timed focus sessions that count distraction mentions. Say \"focus mode 30 minutes\", \"focus stats\" or \"am I focused\"."
     },
     {
       "folder": "focus-mode",
@@ -311,23 +279,23 @@
       "name": "Focus Mode",
       "kind": "code",
       "author": "Issei",
-      "about": "Pomodoro rounds with Capri. While you work she sits down and keeps quiet, and on your break she gets up and dances."
+      "about": "Say \"focus\" for work-and-break rounds. She sits quietly while you work, calls your breaks, pauses when you walk away and keeps your daily count."
     },
     {
       "folder": "frutiger-aero",
       "file": "frutiger-aero.capri-skin",
       "name": "Frutiger Aero",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in the glossy mid-2000s look of Windows Vista and 7, all inside her own outline: water-glass blue hair full of rising bubbles, orange gel panels, gel-gloss shards, black-glass limbs and twinkling lens flares."
+      "author": "Avery",
+      "about": "Mid-2000s Aero inside her outline: water-glass blue with bubbles rising in it, orange gel panels, gel-gloss shards, black-glass limbs and lens-flare glints."
     },
     {
       "folder": "galaxy",
       "file": "galaxy.capri-skin",
       "name": "Galaxy",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Deep space inside Capri: nebula hair full of twinkling and shooting stars, a starfield body with a galactic band, ringed planets and moons for panels, a cosmic edge glow and a star for an eye."
+      "author": "Avery",
+      "about": "Deep space inside her: nebula hair full of twinkling stars and shooting stars, a starfield body with a galactic band, ringed-planet panels, a cosmic edge glow and a star for an eye."
     },
     {
       "folder": "galaxy-hair-aurora",
@@ -335,7 +303,7 @@
       "name": "Galaxy Hair: Aurora",
       "kind": "skin",
       "author": "Issei",
-      "about": "Her hair as a galaxy: deep space with teal and green clouds."
+      "about": "Her hair as a galaxy: deep space with teal and green clouds, cut into sharp shards."
     },
     {
       "folder": "galaxy-hair-ember",
@@ -343,7 +311,7 @@
       "name": "Galaxy Hair: Ember",
       "kind": "skin",
       "author": "Issei",
-      "about": "Her hair as a galaxy: her red melting into plum and deep space."
+      "about": "Her hair as a galaxy: her red melting into plum and deep space, cut into sharp shards."
     },
     {
       "folder": "galaxy-hair-nebula",
@@ -351,7 +319,7 @@
       "name": "Galaxy Hair: Nebula",
       "kind": "skin",
       "author": "Issei",
-      "about": "Her hair as a galaxy: deep space with violet and pink clouds."
+      "about": "Her hair as a galaxy: deep space with violet and pink clouds, cut into sharp shards."
     },
     {
       "folder": "gaming-coach",
@@ -359,15 +327,15 @@
       "name": "Gaming Coach",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "Times your gaming sessions, records wins and losses, and tracks streaks, win rate and tilt. It only works from what you tell it."
+      "about": "Times your games and tracks wins, losses, streaks and tilt. Say \"start game timer\", \"game over\", \"game stats\" or \"coach tilt check\"."
     },
     {
       "folder": "hair-down",
       "file": "hair-down.capri-skin",
       "name": "Hair Down",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri with her hair let down: one sleek hot-pink sheet with a neon glow, falling down her back to a hooked point, with a thin strand in front of her face."
+      "author": "Avery",
+      "about": "Her hair let down: one sleek hot-pink sheet with a neon glow, falling straight down her back to a hooked point, swaying as she moves."
     },
     {
       "folder": "halo",
@@ -375,23 +343,23 @@
       "name": "Halo",
       "kind": "skin",
       "author": "Issei",
-      "about": "A jagged white halo floating just above her head."
+      "about": "A jagged white halo floating just above her head, in every pose."
     },
     {
       "folder": "hearing-log",
       "file": "hearing-log.capri-mod",
       "name": "Hearing Log",
       "kind": "settings",
-      "author": "Vocyn",
-      "about": "While it's on, she keeps a list on your PC of what her ears heard and whether it counted as talking to her. Handy when she isn't answering to her name. Removing the mod deletes the list."
+      "author": "Avery",
+      "about": "While on, keeps a local list of what her ears heard and if it counted. Removing it deletes the list."
     },
     {
       "folder": "hello-code",
       "file": "hello-code.capri-code",
       "name": "Hello Code",
       "kind": "code",
-      "author": "Vocyn",
-      "about": "A tiny code mod to learn from. Say \"mod check\" and she answers and counts how many times you've asked."
+      "author": "Avery",
+      "about": "Answers \"mod check\" and counts how often you've asked."
     },
     {
       "folder": "hide-and-seek",
@@ -399,7 +367,7 @@
       "name": "Hide and Seek",
       "kind": "code",
       "author": "Issei",
-      "about": "Capri hides somewhere on your desktop and you find her. Click or pat her when you spot her."
+      "about": "Say \"hide and seek\" and she hides on one of your windows, a screen corner, the taskbar or your other monitor. Click her to find her and beat your best time."
     },
     {
       "folder": "holocall",
@@ -415,15 +383,15 @@
       "name": "Hologram Speech Glass",
       "kind": "code",
       "author": "Dominik20074",
-      "about": "A Windows code mod for Capri Desktop that makes Capri's speech bubble translucent in Hologram mode."
+      "about": "Makes Capri's speech bubble translucent in Hologram mode."
     },
     {
       "folder": "kintsugi-porcelain",
       "file": "kintsugi-porcelain.capri-skin",
       "name": "Kintsugi Porcelain",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as blue-and-white porcelain mended with gold: cobalt vines on white glaze, celadon panels, black lacquer limbs, a gold-leaf face and kintsugi seams with a glint running along them."
+      "author": "Avery",
+      "about": "Blue-and-white porcelain mended with gold: cobalt vines on white glaze, celadon panels, a gold-leaf face, black lacquer limbs and kintsugi seams with a glint running along them."
     },
     {
       "folder": "kitchen-sponge",
@@ -431,31 +399,31 @@
       "name": "Kitchen Sponge",
       "kind": "skin",
       "author": "Potato",
-      "about": "A skin for Capri: she's made of a kitchen sponge."
+      "about": "Capri made of a kitchen sponge: yellow foam full of little pores, her green panels as the scrubby pad, and soap bubbles floating up as she moves."
     },
     {
       "folder": "kyoto-rain",
       "file": "kyoto-rain.capri-skin",
       "name": "Kyoto Rain",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as a rainy night in an old Japanese street: storm-sky hair with rain slanting through it and drops falling off its tips, wave-print indigo, glowing paper-lantern panels, wet stone limbs full of reflected lights, and traffic-light eyes."
+      "author": "Avery",
+      "about": "A rainy night in old Kyoto: storm-sky hair with rain falling through it and dripping off, wave-print indigo, paper-lantern panels, wet stone limbs full of reflected lights and traffic-light eyes."
     },
     {
       "folder": "lava-lamp",
       "file": "lava-lamp.capri-skin",
       "name": "Lava Lamp",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as a 70s lava lamp: violet glass with glowing wax blobs rising, merging and pinching apart inside her, a warm glow from below, glowing wax panels and a brushed chrome base."
+      "author": "Avery",
+      "about": "A 70s lava lamp: violet glass with glowing wax blobs rising, merging and splitting inside her, a warm glow from below, glowing wax panels and a chrome base."
     },
     {
       "folder": "maid-suit",
       "file": "maid-suit.capri-skin",
       "name": "Maid Suit",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "A skin for Capri: a maid suit, for you weirdos."
+      "author": "Avery",
+      "about": "A pleated dress, ruffled apron, puffed sleeves, cuffs, bows and a frilled headpiece."
     },
     {
       "folder": "maxtac",
@@ -463,7 +431,7 @@
       "name": "MaxTac",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri in NCPD MaxTac gear, with a dark helmet and green lens clusters for eyes."
+      "about": "Capri in NCPD MaxTac gear: a black tactical suit with armour plates edged in violet light strips, dark gunmetal hair, and a dark helmet with green lens clusters for eyes."
     },
     {
       "folder": "medal-clip",
@@ -471,143 +439,7 @@
       "name": "Medal Clip",
       "kind": "code",
       "author": "Palewoods",
-      "about": "Say \"clip that\" and she clips your screen with Medal, then tells you if it saved. If Medal isn't installed or open, she says so."
-    },
-    {
-      "folder": "mk002-emoji-activities-01",
-      "file": "MK002-Emoji-activities-01.capri-code",
-      "name": "Emoji Pack : Activities 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-animals-01",
-      "file": "MK002-Emoji-animals-01.capri-code",
-      "name": "Emoji Pack : Animals 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-component-01",
-      "file": "MK002-Emoji-component-01.capri-code",
-      "name": "Emoji Pack : Component 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-default",
-      "file": "MK002-Emoji-Defaults.capri-code",
-      "name": "Emoji Pack : Smileys & Emotion",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-flags-01",
-      "file": "MK002-Emoji-flags-01.capri-code",
-      "name": "Emoji Pack : Flags 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-food-01",
-      "file": "MK002-Emoji-food-01.capri-code",
-      "name": "Emoji Pack : Food & Drink 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-objects-01",
-      "file": "MK002-Emoji-objects-01.capri-code",
-      "name": "Emoji Pack : Objects 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-01",
-      "file": "MK002-Emoji-people-01.capri-code",
-      "name": "Emoji Pack : People & Body 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-02",
-      "file": "MK002-Emoji-people-02.capri-code",
-      "name": "Emoji Pack : People & Body 2",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-03",
-      "file": "MK002-Emoji-people-03.capri-code",
-      "name": "Emoji Pack : People & Body 3",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-04",
-      "file": "MK002-Emoji-people-04.capri-code",
-      "name": "Emoji Pack : People & Body 4",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-05",
-      "file": "MK002-Emoji-people-05.capri-code",
-      "name": "Emoji Pack : People & Body 5",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-06",
-      "file": "MK002-Emoji-people-06.capri-code",
-      "name": "Emoji Pack : People & Body 6",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-07",
-      "file": "MK002-Emoji-people-07.capri-code",
-      "name": "Emoji Pack : People & Body 7",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-people-08",
-      "file": "MK002-Emoji-people-08.capri-code",
-      "name": "Emoji Pack : People & Body 8",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-symbols-01",
-      "file": "MK002-Emoji-symbols-01.capri-code",
-      "name": "Emoji Pack : Symbols 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
-    },
-    {
-      "folder": "mk002-emoji-travel-01",
-      "file": "MK002-Emoji-travel-01.capri-code",
-      "name": "Emoji Pack : Travel & Places 1",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Adds more emojis to use in Mirit0's Caprichat"
+      "about": "Say \"clip that\" and she presses your Medal clip hotkey, then checks the clip saved. Tells you if she can't."
     },
     {
       "folder": "music-deck",
@@ -615,7 +447,7 @@
       "name": "Music Deck",
       "kind": "code",
       "author": "Vocyn",
-      "about": "Swaps her mini player for a glass music deck that takes its colours from the song's cover, with a live visualizer, synced lyrics, history, app switching, a spinning mini disc, a sleep timer, volume and hotkeys."
+      "about": "Swaps her mini player for a glass deck: cover colours, a live visualizer, synced lyrics, history, app switching, mini disc mode, sleep timer, volume and hotkeys."
     },
     {
       "folder": "mute-button",
@@ -623,7 +455,7 @@
       "name": "Mute Button",
       "kind": "code",
       "author": "Potato",
-      "about": "A mute button next to TYPE and TALK that silences Capri's voice instantly."
+      "about": "Adds a mute button left of TYPE and TALK, mirroring the mic button. One click silences her voice instantly, even mid-sentence, and her bubbles still show. Click again to hear her."
     },
     {
       "folder": "neon-sign",
@@ -631,23 +463,31 @@
       "name": "Neon Sign",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri as a neon sign."
+      "about": "Capri as a neon sign: thin glowing tubes along every part of her on a dark board, a soft glow, a tube that buzzes now and then, and a short-out when she glitches."
+    },
+    {
+      "folder": "neoni",
+      "file": "neoni.capri-code",
+      "name": "Neoni (beta)",
+      "kind": "code",
+      "author": "Capri",
+      "about": "Her pet game grown into her home: Tamagotchi as it is, and Neoni, her house, where she orders her groceries online, keeps a fridge, cooks, keeps hens and her books, and saves her own pocket money for things she wants."
     },
     {
       "folder": "nicknames",
       "file": "nicknames.capri-code",
       "name": "Nicknames",
       "kind": "code",
-      "author": "Vocyn",
-      "about": "Give Capri new names just by asking, out loud or in chat. She answers to them straight away and remembers them."
+      "author": "Avery",
+      "about": "Give her new names out loud or in chat, like \"Capri, answer to Kit\". She answers to them straight away and remembers them."
     },
     {
       "folder": "nova-angel",
       "file": "nova-angel.capri-skin",
-      "name": "Nova - Angel",
+      "name": "Nova: Angel",
       "kind": "skin",
-      "author": "Chilled (chillteas on discord)",
-      "about": "A skin for Capri: an angel with soft wings and a halo, in whatever colour you like. AI generated, moves just as Capri does."
+      "author": "Chilled",
+      "about": "An angel with soft wings and a halo, in any colour: Edges colours her, Hair her halo, white included. Moves just as Capri does."
     },
     {
       "folder": "outfit-schedule",
@@ -655,15 +495,15 @@
       "name": "Outfit Schedule",
       "kind": "code",
       "author": "Issei",
-      "about": "Changes Capri's skin by time of day, day of the week or date. Neon Sign at night, the Santa hat in December, Sakura on weekends."
+      "about": "Changes her skin by time of day, day of the week or date. \"Wear Neon Sign at night\", \"wear the Santa hat in December\". If you change it yourself, it leaves you alone."
     },
     {
-      "folder": "paint-job",
-      "file": "paint-job.capri-code",
-      "name": "Paint Job",
-      "kind": "code",
-      "author": "Quaisar_THM",
-      "about": "Capri's colour skins only reach part of her UI. Paint Job repaints the rest: the Night City Mainframe theme, her speech bubble and small widgets, her HUD portrait, her own computer window, and her file editor and panel art."
+      "folder": "planner-planning",
+      "file": "planner-planning.capri-skill",
+      "name": "",
+      "kind": "skill",
+      "author": "",
+      "about": ""
     },
     {
       "folder": "prism-overdrive",
@@ -671,7 +511,7 @@
       "name": "Prism Overdrive",
       "kind": "skin",
       "author": "Potato",
-      "about": "A skin for Capri with every effect, on every frame she has."
+      "about": "Iridescent flowing hair, glowing panels, a circuit body with a pulse of light, rim light, bloom, drifting motes, afterimage trails and glitch flashes, on every frame."
     },
     {
       "folder": "quiet-thinking",
@@ -679,31 +519,23 @@
       "name": "Quiet Thinking",
       "kind": "code",
       "author": "Potato",
-      "about": "Hides Capri's empty chat box while she thinks, so it only pops up once she has something to say."
+      "about": "Hides Capri's empty chat box while she thinks, so it only pops up once she has something to say. Shows three small dots instead. Say \"thinking dots off\" to hide those too."
     },
     {
       "folder": "rei-plugsuit",
       "file": "rei-plugsuit.capri-skin",
       "name": "Rei Plugsuit",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in a white plugsuit inspired by Rei Ayanami: pale blue hair, two white interface clips on her head, a red chest core, shoulder pylons with orange tops, navy limbs, green plates, black leg bands and red eyes."
-    },
-    {
-      "folder": "response-overhaul",
-      "file": "response-overhaul.capri-code",
-      "name": "Response Overhaul",
-      "kind": "code",
-      "author": "Mirit0",
-      "about": "Capri writes her own pet, throw, dodge, greeting and chess lines with her brain instead of repeating the built-in ones, voices them with Fish Audio and never says the same one twice."
+      "author": "Avery",
+      "about": "Capri in a white plugsuit: pale blue hair, interface clips, a red chest core, shoulder pylons, navy limbs, green plates, leg bands, orange trim and red eyes."
     },
     {
       "folder": "russian-ui",
       "file": "russian-ui.capri-code",
       "name": "Rusifikator",
       "kind": "code",
-      "author": "kucharev7kolja1-afk",
-      "about": "Русификатор Капри: переводит мейнфрейм, настройки, меню, кнопки, подсказки при наведении."
+      "author": "Tvoi Protivnik помощник Opus 5.5",
+      "about": "Русификатор Капри: переводит мейнфрейм, настройки, меню, кнопки, подсказки при наведении, названия и описания модов и скинов из каталога. Списки устройств, моделей и языков не трогает."
     },
     {
       "folder": "sakura",
@@ -711,7 +543,7 @@
       "name": "Sakura",
       "kind": "skin",
       "author": "Issei",
-      "about": "Capri in cherry blossom, head to toe."
+      "about": "Capri in cherry blossom: deep rose hair dotted with blossoms and petals drifting down from it, dark bark limbs, hot-pink panels and leaf-green accents."
     },
     {
       "folder": "sandevistan",
@@ -719,7 +551,7 @@
       "name": "Sandevistan for Capri",
       "kind": "code",
       "author": "Mirit0",
-      "about": "Gives Capri a Sandevistan, activates when moving, options in the .capri-code file"
+      "about": "Gives Capri a Sandevistan, activates when moving. (New presets and settings)"
     },
     {
       "folder": "santa-hat-black",
@@ -727,7 +559,7 @@
       "name": "Santa Hat: Black",
       "kind": "skin",
       "author": "Issei",
-      "about": "A sharp black Santa hat for her, in every pose."
+      "about": "A sharp black Santa hat for her, in every pose. It points away from where she looks."
     },
     {
       "folder": "santa-hat-crimson",
@@ -735,7 +567,7 @@
       "name": "Santa Hat: Crimson",
       "kind": "skin",
       "author": "Issei",
-      "about": "A sharp crimson Santa hat for her, in every pose."
+      "about": "A sharp crimson Santa hat for her, in every pose. It points away from where she looks."
     },
     {
       "folder": "screen-context-memory",
@@ -743,7 +575,7 @@
       "name": "Work Context Memory",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "Saves named work contexts and tracks the time you spend on each project between sessions, so you can recall what you were last working on."
+      "about": "Saves named work contexts and tracks time per project between sessions. Say \"context save\", \"context recall\", \"last context\", \"context stats\" or \"context list\"."
     },
     {
       "folder": "shadow-clone",
@@ -751,23 +583,15 @@
       "name": "Shadow Clone",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "A small debug notebook. Save notes and bugs by typing them, compare notes, and get a generic tip. It does not see your screen."
+      "about": "A debug notebook. Say \"clone capture <text>\" to save a note, \"clone track bug <text>\" to log a bug, \"clone compare\", \"clone ideas\". It does not see your screen."
     },
     {
       "folder": "sharper-ears",
       "file": "sharper-ears.capri-mod",
       "name": "Sharper Ears",
       "kind": "settings",
-      "author": "Vocyn",
-      "about": "She answers to words that sound like her name, not only exact spellings, like Caprice, Capris or Cah Pree."
-    },
-    {
-      "folder": "sleep-timer",
-      "file": "sleep-timer.capri-code",
-      "name": "Sleep Timer",
-      "kind": "code",
-      "author": "Issei",
-      "about": "Puts your PC to sleep or shuts it down later, with a warning first."
+      "author": "Avery",
+      "about": "Answers to words that sound like her names, not only exact spellings."
     },
     {
       "folder": "smart-reminders",
@@ -775,7 +599,7 @@
       "name": "Smart Reminders Plus",
       "kind": "code",
       "author": "flaqueeee",
-      "about": "Context reminders: say \"remind me when I'm back on X to do Y\" and Capri nudges you the next time you mention X. For timed reminders, just ask Capri."
+      "about": "Context reminders: say \"remind me when I'm back on X to do Y\" and Capri nudges you the next time you mention X. Timed reminders are left to Capri."
     },
     {
       "folder": "soundboard",
@@ -783,23 +607,23 @@
       "name": "Soundboard",
       "kind": "code",
       "author": "Issei",
-      "about": "Shortcuts that play sounds, and Capri reacts to each one. It comes with six sounds of its own, and you can add your own."
+      "about": "Shortcuts that play sounds, Ctrl+Alt+1 to 9 to start with, and she reacts. Comes with six sounds of its own; drop your own WAVs in its folder."
     },
     {
       "folder": "stained-glass",
       "file": "stained-glass.capri-skin",
       "name": "Stained Glass",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri as a cathedral window: sapphire and violet glass hair, a ruby and amber body and emerald panels, all leaded into panes, a painted glass face, and a sunbeam sweeping through her with glints on the lead."
+      "author": "Avery",
+      "about": "A cathedral window: sapphire and violet glass hair, ruby and amber body, emerald panels, all leaded into panes, a painted glass face, and a sunbeam sweeping through with glints on the lead."
     },
     {
       "folder": "startup-intros",
       "file": "startup-intros.capri-code",
       "name": "Startup Intros",
       "kind": "code",
-      "author": "Vocyn",
-      "about": "Three start-up animations: Hijack, Shatter and Wake. She shuffles them each time she starts, or you pick one."
+      "author": "Avery",
+      "about": "Three start-up animations: Hijack, Shatter and Wake."
     },
     {
       "folder": "study-buddy",
@@ -807,7 +631,7 @@
       "name": "Study Buddy",
       "kind": "code",
       "author": "Potato",
-      "about": "A code mod for Capri: she stays her funny self, and gives you a real answer when you ask for one."
+      "about": "Say \"genuinely\", \"seriously\" or \"for real\" and Capri gives a short, real answer, looking at your screen first when you ask about it. Otherwise she's her usual self."
     },
     {
       "folder": "talia-capri",
@@ -815,15 +639,7 @@
       "name": "Talia Yang Capri",
       "kind": "skin",
       "author": "Dominik20074",
-      "about": "A fan-made skin for Capri Desktop that replaces Capri's appearance with Talia Yang from Cyberpunk: Edgerunners II."
-    },
-    {
-      "folder": "tell-claude",
-      "file": "tell-claude.capri-code",
-      "name": "Tell Claude",
-      "kind": "code",
-      "author": "Potato",
-      "about": "Say \"tell Claude to ...\" and Claude Code does the job, then Capri tells you the answer."
+      "about": "Talia Yang Skin for Capri."
     },
     {
       "folder": "touch-grass",
@@ -831,7 +647,7 @@
       "name": "Touch Grass",
       "kind": "code",
       "author": "Issei",
-      "about": "Counts your gaming time and roasts you when it's time for a break."
+      "about": "Counts your gaming time and roasts you when it is time for a break."
     },
     {
       "folder": "track-commentator",
@@ -839,15 +655,15 @@
       "name": "Track Commentator",
       "kind": "code",
       "author": "kyltest12",
-      "about": "Capri comments on new songs in English and Russian, skips ads and keeps a list of liked tracks."
+      "about": "Capri comments on new songs in her own style (English and Russian), skips ads, and keeps a list of tracks you liked."
     },
     {
       "folder": "vaporwave",
       "file": "vaporwave.capri-skin",
       "name": "Vaporwave",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in 2010s vaporwave: sunset hair with a striped retro sun and a swaying palm, a neon grid rolling down her legs, pastel marble, aqua tiles, VHS scanlines, tracking wobble and colour bleed."
+      "author": "Avery",
+      "about": "2010s vaporwave: sunset hair with a striped retro sun, a neon grid rolling down her limbs, pastel marble, aqua panels and VHS scanlines, wobble and colour bleed."
     },
     {
       "folder": "voice-trivia",
@@ -855,7 +671,7 @@
       "name": "Voice Trivia",
       "kind": "code",
       "author": "Issei",
-      "about": "Multiple-choice trivia out loud, with scores."
+      "about": "Multiple-choice trivia out loud. Say \"quiz me\"."
     },
     {
       "folder": "wardrobe",
@@ -863,7 +679,7 @@
       "name": "Wardrobe",
       "kind": "code",
       "author": "Potato",
-      "about": "Wear several skins at once, like Halo over Galaxy Hair, on top of any skin and colour set."
+      "about": "Wear several skins at once. \"Wear halo\" puts Halo on over her skin and colours. \"Surprise me\" picks a random fit, and \"reset your look\" starts fresh."
     },
     {
       "folder": "word-filter",
@@ -871,31 +687,15 @@
       "name": "Word Filter",
       "kind": "code",
       "author": "Quaisar_THM",
-      "about": "Stops her saying words you don't want, in both her typed replies and what she says out loud."
-    },
-    {
-      "folder": "workspace-usage-ring",
-      "file": "workspace-usage-ring.capri-code",
-      "name": "Workspace Usage Ring",
-      "kind": "code",
-      "author": "tob7as",
-      "about": "A small ring at the top-right of the message box on Capri's Workspace page shows how much of your Claude plan you've used. Click it to see your 5-hour and weekly limits, how full each one is, and when they reset."
+      "about": "Removes words you don't want her to say from both her chat replies and what she speaks. Starts with choom and good boy/girl; add your own in Options."
     },
     {
       "folder": "y2k-chrome",
       "file": "y2k-chrome.capri-skin",
       "name": "Y2K Chrome",
       "kind": "skin",
-      "author": "Vocyn",
-      "about": "Capri in turn-of-the-millennium chrome: liquid-mirror hair reflecting a sky, horizon and shiny floor that drift as she moves, rainbow holographic foil panels, glossy black limbs, an LCD face and twinkling lens stars."
-    },
-    {
-      "folder": "yandere-capri",
-      "file": "yandere-capri.capri-code",
-      "name": "Yandere Capri",
-      "kind": "code",
-      "author": "x0liwier",
-      "about": "Extremely obsessed, jealous, psycho-in-love yandere with love and possessiveness meters, screen takeovers and stacked penalties. Say \"calm down\" to turn her off."
+      "author": "Avery",
+      "about": "Turn-of-the-millennium chrome: a liquid-mirror mane reflecting sky and horizon, holographic foil panels, glossy black limbs, an LCD face and twinkling lens stars."
     },
     {
       "folder": "yuno-tone-presets",
