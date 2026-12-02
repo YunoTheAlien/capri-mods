@@ -14,6 +14,11 @@ this build.
 3. **Skins** (`.capri-skin`): a zip of pictures that replace or add to her art.
 4. **Skills** (`.capri-skill`): know-how for a game, which she follows when she plays it.
 
+A mod adds to Capri, laying new info or items over what she has (names, colours, skins, intros, screensavers). A
+plug-in is a whole module that could be used on its own, with its own window (Email, Neoni, Tamagotchi): a code mod
+marked `// kind: app`, listed under Plug-ins and off until you turn it on. Her own global helpers, like planning, ship
+with her as files and are never mods.
+
 How to make each is in MODDING.md, in Capri under Mainframe > Mods > Make a mod.
 
 ## Sending in a mod
