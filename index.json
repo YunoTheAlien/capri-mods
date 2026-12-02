@@ -210,6 +210,14 @@
       "about": "Бросаем d4, d6, d10, d12 и подбрасываем монетку."
     },
     {
+      "folder": "dm-capri",
+      "file": "dm-capri.capri-code",
+      "name": "DM Capri!",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "Your chats with her Discord-style, from her right-click menu: avatars, links, pictures, search, and a chat bar to message her with Shift+Enter and picture pasting."
+    },
+    {
       "folder": "duo-commentary",
       "file": "duo-commentary.capri-code",
       "name": "Duo Commentary",
@@ -426,6 +434,14 @@
       "about": "Swaps her mini player for a glass deck: cover colours, a live visualizer, synced lyrics, history, app switching, mini disc mode, sleep timer, volume and hotkeys."
     },
     {
+      "folder": "music-notes",
+      "file": "music-notes.capri-code",
+      "name": "Music Notes",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "Music notes float up around her while she's dancing to your music."
+    },
+    {
       "folder": "mute-button",
       "file": "mute-button.capri-code",
       "name": "Mute Button",
@@ -458,6 +474,14 @@
       "about": "Give her new names out loud or in chat, like \"Capri, answer to Kit\". She answers to them straight away and remembers them."
     },
     {
+      "folder": "no-random-glances",
+      "file": "no-random-glances.capri-code",
+      "name": "No Random Glances",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "She stops glancing at your screen on a timer and only looks when you ask: \"look at this\", \"check this out\" and the like. Phrases are in Options."
+    },
+    {
       "folder": "nova-angel",
       "file": "nova-angel.capri-skin",
       "name": "Nova: Angel",
@@ -474,6 +498,22 @@
       "about": "Changes her skin by time of day, day of the week or date. \"Wear Neon Sign at night\", \"wear the Santa hat in December\". If you change it yourself, it leaves you alone."
     },
     {
+      "folder": "paste-pictures",
+      "file": "paste-pictures.capri-code",
+      "name": "Paste Pictures",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "Press Ctrl+V in her Type box with a screenshot, a copied picture or picture files copied in Explorer to attach them, then type or just press Enter."
+    },
+    {
+      "folder": "plain-pointer",
+      "file": "plain-pointer.capri-code",
+      "name": "Plain Pointer",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "Swaps her pink and red pointer for the normal Windows arrow on her, her bubble, her talk buttons and her windows, at every screen scale. Turning it off brings hers back."
+    },
+    {
       "folder": "prism-overdrive",
       "file": "prism-overdrive.capri-skin",
       "name": "Prism Overdrive",
@@ -488,6 +528,22 @@
       "kind": "code",
       "author": "Potato",
       "about": "Hides Capri's empty chat box while she thinks, so it only pops up once she has something to say. Shows three small dots instead. Say \"thinking dots off\" to hide those too."
+    },
+    {
+      "folder": "reaction-memory",
+      "file": "reaction-memory.capri-code",
+      "name": "Reaction Memory",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "She remembers what she just said out loud on her own (reactions, greetings, check-ins), so when you answer one of them she knows what you mean."
+    },
+    {
+      "folder": "real-music-check",
+      "file": "real-music-check.capri-code",
+      "name": "Real Music Check",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "She only dances to real music, not podcasts or talk, including audio files and MP4s in any player. Checked with a local AI music classifier if you run one, otherwise a steady beat."
     },
     {
       "folder": "rei-plugsuit",
@@ -632,6 +688,14 @@
       "kind": "skin",
       "author": "Avery",
       "about": "2010s vaporwave: sunset hair with a striped retro sun, a neon grid rolling down her limbs, pastel marble, aqua panels and VHS scanlines, wobble and colour bleed."
+    },
+    {
+      "folder": "voice-duck",
+      "file": "voice-duck.capri-code",
+      "name": "Voice Duck",
+      "kind": "code",
+      "author": "Quaisar_THM",
+      "about": "Turns her voice down while your game or music is loud, and back up when it's quiet. How loud counts and how far she ducks are in Options."
     },
     {
       "folder": "voice-trivia",
