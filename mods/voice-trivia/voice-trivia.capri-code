@@ -321,7 +321,7 @@ public class VoiceTrivia : ICapriMod
         "science|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury",
         "science|Which gas do plants take in from the air to make their food?|Carbon dioxide|Oxygen|Nitrogen|Helium",
         "science|What is the chemical symbol for gold?|Au|Ag|Gd|Go",
-        "science|How many bones are in the human body?|206|186|212|230",
+        "science|How many bones are in the adult human body?|206|186|212|230",
         "science|What is the hardest natural substance?|Diamond|Quartz|Iron|Granite",
         "geography|What is the capital of Japan?|Tokyo|Osaka|Kyoto|Nagoya",
         "geography|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth",
