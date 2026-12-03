@@ -243,9 +243,6 @@
     {"path": "mods/word-filter/word-filter.capri-code", "type": "blob", "sha": "a68552bbf796c3fe54e9778f6d800c754c6dd4dc", "size": 11767},
     {"path": "mods/y2k-chrome/README.md", "type": "blob", "sha": "3f103c6dc58a12e9adb4dd9385ac1d9c2a4f1309", "size": 751},
     {"path": "mods/y2k-chrome/preview.png", "type": "blob", "sha": "65d55a66e9349fae75306757e1bd6a97179618f5", "size": 945159},
-    {"path": "mods/y2k-chrome/y2k-chrome.capri-skin", "type": "blob", "sha": "25553904f96f9cfbb9f890263e236e68dd6a66ce", "size": 13513510},
-    {"path": "mods/yuno-tone-presets/README.md", "type": "blob", "sha": "7d3faad8bcbd809a13c93331e63a4ab3cc8d1b0d", "size": 881},
-    {"path": "mods/yuno-tone-presets/preview.png", "type": "blob", "sha": "41cf2e7280008676bd5c9ccdd7918cf99de9cc88", "size": 23579},
-    {"path": "mods/yuno-tone-presets/yuno-tone-presets.capri-code", "type": "blob", "sha": "4039736e694674d6f22e84a45fad28c503c9f829", "size": 2024}
+    {"path": "mods/y2k-chrome/y2k-chrome.capri-skin", "type": "blob", "sha": "25553904f96f9cfbb9f890263e236e68dd6a66ce", "size": 13513510}
   ]
 }

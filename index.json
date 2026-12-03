@@ -664,14 +664,6 @@
       "kind": "skin",
       "author": "Avery",
       "about": "Turn-of-the-millennium chrome: a liquid-mirror mane reflecting sky and horizon, holographic foil panels, glossy black limbs, an LCD face and twinkling lens stars."
-    },
-    {
-      "folder": "yuno-tone-presets",
-      "file": "yuno-tone-presets.capri-code",
-      "name": "Tone Presets",
-      "kind": "code",
-      "author": "YunoTheAlien",
-      "about": "Choose a calm, playful or direct tone for Capri's chat replies from her Mods menu."
     }
   ]
 }
