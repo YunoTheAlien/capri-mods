@@ -90,11 +90,27 @@
       "about": "Her screensaver: Terminals, Hexes, Code or Rain over your screens while the PC is left alone, silent, or picked from Test > Screensavers."
     },
     {
+      "folder": "capri-screensaver",
+      "file": "screensaver.neon-code",
+      "name": "Screensaver",
+      "kind": "code",
+      "author": "Yuno",
+      "about": "Her screensaver: Terminals, Hexes, Code or Rain over your screens while the PC is left alone, silent, or picked from Test > Screensavers."
+    },
+    {
       "folder": "capri-tamagotchi",
       "file": "capri-tamagotchi.capri-code",
       "name": "Tamagotchi",
       "kind": "code",
       "author": "Capri",
+      "about": "Her pet game: points she earns buy food and gifts, and she remembers what you gave her."
+    },
+    {
+      "folder": "capri-tamagotchi",
+      "file": "tamagotchi.neon-code",
+      "name": "Tamagotchi",
+      "kind": "code",
+      "author": "Yuno",
       "about": "Her pet game: points she earns buy food and gifts, and she remembers what you gave her."
     },
     {
@@ -463,6 +479,14 @@
       "name": "Neoni (beta)",
       "kind": "code",
       "author": "Capri",
+      "about": "Her pet game grown into her home: Tamagotchi as it is, and Neoni, her house, where she orders her groceries online, keeps a fridge, cooks, keeps hens and her books, and saves her own pocket money for things she wants."
+    },
+    {
+      "folder": "neoni",
+      "file": "neoni.neon-code",
+      "name": "Neoni (beta)",
+      "kind": "code",
+      "author": "Yuno",
       "about": "Her pet game grown into her home: Tamagotchi as it is, and Neoni, her house, where she orders her groceries online, keeps a fridge, cooks, keeps hens and her books, and saves her own pocket money for things she wants."
     },
     {
